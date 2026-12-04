@@ -1,12 +1,12 @@
 # Protocolo MIDI por USB de la POD Express Bass
 
-🇬🇧 [English version](en/protocol.md)
+🇬🇧 [English version](../protocol.md)
 
 Lo que se pudo ver observando los mensajes MIDI que intercambian POD Express Edit y la pedalera
 (con [MIDI Monitor](https://www.snoize.com/midimonitor/) en macOS), y comprobado mandando esos mismos mensajes desde
 un programa propio. No hay nada oficial: si algo no coincide con tu pedalera, abrí un issue.
 
-Pruebas de noviembre de 2026 con firmware 2.0 y POD Express Edit 1.10. Herramientas en [`herramientas/`](../herramientas).
+Pruebas de noviembre de 2026 con firmware 2.0 y POD Express Edit 1.10. Herramientas en [`herramientas/`](../../herramientas).
 
 ## Conexión
 - Por USB aparece como **placa de sonido** ("POD Express Bass AUDIO", 4 entradas) y como **dispositivo MIDI**

@@ -1,146 +1,148 @@
 # Bajo Control
 
-**Control MIDI por USB de la POD Express Bass desde el navegador**
+**USB MIDI control of the POD Express Bass from the browser**
 
-🇬🇧 [English version](README.en.md)
+*"Bajo" means "bass" in Spanish, and "bajo control" means "under control".*
 
-Investigación del **protocolo MIDI por USB de la Line 6 POD Express Bass** y un **controlador web** que maneja la
-pedalera desde Chrome, sin instalar nada: elegir el modelo de cada bloque, mover las perillas y prender o apagar
-bloques, en tiempo real.
+🇦🇷 [Versión en castellano](README.es.md)
 
-Todo salió de **observar los mensajes MIDI** que intercambian POD Express Edit y la pedalera, y de comprobar que la
-pedalera acepta esos mismos mensajes mandados desde un programa propio. No se modificó la app ni el firmware.
+Research on the **USB MIDI protocol of the Line 6 POD Express Bass**, plus a **web controller** that drives the pedal
+from Chrome with nothing to install: pick the model of each block, turn the knobs and switch blocks on and off, in
+real time.
 
-## Por qué la POD Express
+Everything comes from **observing the MIDI messages** exchanged between POD Express Edit and the pedal, and from
+checking that the pedal accepts those same messages sent by a separate program. Neither the app nor the firmware was
+modified.
 
-Compré la POD Express Bass porque conocía la trayectoria de Line 6 y la calidad de sus efectos: los modelos vienen de
-la familia HX, la misma de sus equipos grandes. Y es un **todo en uno**: amps, gabinetes, compresores, synths y efectos
-en una pedalera chica, que además funciona como placa de sonido por USB.
+## Why the POD Express
 
-Para alguien que está aprendiendo es **perfecta**. En lugar de gastar en un pedal acá y otro allá, que después no sabés
-si vas a usar, tenés todo en un solo equipo para probar, comparar y descubrir qué sonido te gusta. Es un equipazo.
+I bought the POD Express Bass because I knew Line 6's track record and the quality of its effects: the models come
+from the HX family, the same as its bigger units. And it's an **all-in-one**: amps, cabs, compressors, synths and
+effects in a small pedal that also works as a USB audio interface.
 
-Bajo Control nació de las ganas de sacarle todavía más jugo: más controles a mano y entender qué hace cada perilla
-mientras tocás.
+For someone who's learning it's **perfect**. Instead of spending money on one pedal here and another there that you
+may never end up using, you get everything in a single unit to try, compare and discover the sound you like. It's a
+great piece of gear.
 
-> Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Cada uno lo usa con su pedalera bajo su propia
-> responsabilidad. Ver [Marcas, propiedad y responsabilidad](#marcas-propiedad-y-responsabilidad).
+Bajo Control was born from wanting to get even more out of it: more controls at hand, and understanding what every
+knob does while you play.
 
-## Prueba rápida (2 minutos)
+> Personal project, not affiliated with Line 6 or any manufacturer. Everyone uses it with their own pedal at their own
+> risk. See [Trademarks, ownership and liability](#trademarks-ownership-and-liability).
 
-Sólo hace falta **Chrome** (o Edge) y **Python 3** (en macOS ya viene).
+## Quick test (2 minutes)
 
-1. Bajá el proyecto: botón verde **Code → Download ZIP** y descomprimilo, o `git clone` de este repositorio.
-2. Abrí el controlador:
-   - **macOS:** doble clic en `web/abrir.command`.
-   - **Windows / Linux:** en una terminal, dentro de la carpeta, `python3 web/servidor.py` (en Windows `py web\servidor.py`)
-     y abrí **http://localhost:8790** en Chrome.
-3. **Sin pedalera:** funciona como simulador. Tocá los bloques (hexágonos), elegí modelos abajo y mové las perillas
-   con la rueda del mouse o arrastrando.
-4. **Con la POD Express Bass:** enchufala por USB, **cerrá POD Express Edit**, tocá **CONECTAR POD** y aceptá el
-   permiso de MIDI. Elegí el bloque **AMP**, modelo **GRIT**, y mové **DRIVE**: tiene que cambiar el sonido en la
-   pedalera.
+All you need is **Chrome** (or Edge) and **Python 3** (already included in macOS).
 
-## Estado
+1. Get the project: green **Code → Download ZIP** button and unzip it, or `git clone` this repository.
+2. Open the controller:
+   - **macOS:** double-click `web/abrir.command`.
+   - **Windows / Linux:** in a terminal, inside the folder, run `python3 web/servidor.py` (on Windows `py web\servidor.py`)
+     and open **http://localhost:8790** in Chrome.
+3. **Without the pedal:** it works as a simulator. Click the blocks (hexagons), pick models at the bottom and turn the
+   knobs with the mouse wheel or by dragging.
+4. **With a POD Express Bass:** plug it in over USB, **close POD Express Edit**, press **CONECTAR POD** (connect POD)
+   and allow MIDI access. Pick the **AMP** block, **GRIT** model, and turn **DRIVE**: the sound on the pedal should
+   change.
 
-El proyecto quedó **a medias**: vendí la pedalera, así que no puedo seguir mapeando. Lo publico para que otro con una
-POD Express Bass lo pueda completar siguiendo el mismo método ([cómo mapear](docs/como-capturar.md)).
+## Status
 
-| Bloque | Estado |
+The project is **unfinished**: I sold the pedal, so I can't keep mapping it. I'm publishing it so someone else with a
+POD Express Bass can complete it using the same method ([how to map](docs/how-to-capture.md)).
+
+| Block | Status |
 |---|---|
 | Gate | ✅ Threshold, Decay, Level |
-| Compresor | ✅ los 4 modelos (OPTICAL, LA, DELUXE, LIMITER) |
-| Synth | ✅ los 4 modelos (OCTAVE, GROWL, STRING, MUTANT) |
-| Amp | ✅ los 7 modelos y el vacío (todos capturados; el envío desde el controlador se confirmó con GRIT, falta probar el resto) |
-| Gabinete | ⏳ sólo se sabe que la pedalera lo cambia sola al elegir un amp |
-| Distorsión | ⏳ sin mapear |
-| Mod / Delay | ⏳ sin mapear |
-| Presets completos | ⏳ sin mapear |
+| Compressor | ✅ all 4 models (OPTICAL, LA, DELUXE, LIMITER) |
+| Synth | ✅ all 4 models (OCTAVE, GROWL, STRING, MUTANT) |
+| Amp | ✅ all 7 models plus "none" (all captured; sending from the controller confirmed with GRIT, the rest still to test) |
+| Cab | ⏳ we only know the pedal changes it on its own when you pick an amp |
+| Distortion | ⏳ not mapped |
+| Mod / Delay | ⏳ not mapped |
+| Full presets | ⏳ not mapped |
 
-## Cómo se conecta
+## How it connects
 
-La POD sigue siendo el cerebro: el bajo entra en ella y el sonido sale de ella. **Bajo Control** sólo le manda
-órdenes por USB, desde la computadora (A) o desde un controlador de piso o de escritorio propio (B).
+The POD is still the brain: the bass goes into it and the sound comes out of it. **Bajo Control** only sends it
+commands over USB, from a computer (A) or from a custom floor or desktop controller (B).
 
-![Diagrama de conexiones: bajo, POD Express Bass, amplificador, computadora o controlador de piso](docs/img/conexiones.svg)
+![Connection diagram: bass, POD Express Bass, amplifier, computer or floor controller](docs/img/connections.svg)
 
-## Capturas
+## Screenshots
 
-**Bajo Control** simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
-propia pantalla, y las perillas sólo se prenden si el modelo las usa.
+**Bajo Control** simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
+screen, and the knobs only light up when the model uses them. (The interface is in Spanish.)
 
-![El controlador con el amp GRIT](docs/img/controlador.png)
+![The controller with the GRIT amp](docs/img/controlador.png)
 
 | | |
 |---|---|
-| ![Amp VINTAGE](docs/img/amp-vintage.png) | ![Amp ROUND](docs/img/amp-round.png) |
-| ![Compresor OPTICAL](docs/img/comp-optical.png) | ![Synth OCTAVE](docs/img/synth-octave.png) |
+| ![VINTAGE amp](docs/img/amp-vintage.png) | ![ROUND amp](docs/img/amp-round.png) |
+| ![OPTICAL compressor](docs/img/comp-optical.png) | ![OCTAVE synth](docs/img/synth-octave.png) |
 
-## La idea: un controlador de piso o de escritorio
+## The idea: a floor or desktop controller
 
-La POD Express Bass tiene mucho adentro (siete amps, compresores, synths, efectos), pero en la pedalera se maneja
-con pocas perillas y pisadas. La idea de **Bajo Control** es **aprovechar ese poder con más controles a mano**: un
-controlador **de piso o de escritorio**, con una perilla por parámetro, botones por bloque y por modelo, y una
-pantalla.
+The POD Express Bass packs a lot inside (seven amps, compressors, synths, effects), but on the unit itself you only
+get a few knobs and footswitches. The idea behind **Bajo Control** is to **tap into that power with more controls at
+hand**: a **floor or desktop** controller with one knob per parameter, buttons per block and per model, and a screen.
 
-Y además **aprender mientras tocás**: cada amp y cada pedal se ve como el equipo que imita, con una explicación
-corta de qué hace y de cada perilla, y gráficos que muestran lo que pasa con el sonido (la curva de ecualización del
-amp, la curva del compresor, cuánto aprieta en cada nota).
+And to **learn while you play**: each amp and pedal looks like the gear it emulates, with a short explanation of what
+it does and of every knob, plus graphs that show what happens to the sound (the amp's EQ curve, the compressor's
+curve, how hard it squeezes each note).
 
-El controlador web es el prototipo de esa interfaz. Para pasarlo a un equipo físico:
+The web controller is the prototype of that interface. To turn it into real hardware:
 
-Como todo pasa por **USB MIDI** con mensajes SysEx documentados, se puede armar con hardware chico y barato:
+Since everything goes over **USB MIDI** with documented SysEx messages, it can be built with small, cheap hardware:
 
-- **ESP32-S3** (o cualquier placa con **USB OTG en modo host**, como Teensy 4.1 o RP2040 con USB host): hace de
-  "computadora" para la POD, manda el latido de sesión cada 5 s y las órdenes de [`docs/protocolo.md`](docs/protocolo.md)
-  (cambiar parámetro, cambiar de modelo, leer). Encoders o potenciómetros para las perillas, botones para los bloques,
-  una pantalla chica SPI (ST7789, ILI9341) y anillos de LEDs WS2812. Con la librería de USB Host de ESP-IDF o
-  TinyUSB y su clase MIDI alcanza.
-- **Raspberry Pi** con una pantalla de 4,3": corre este mismo controlador web en Chromium a pantalla completa, con
-  Web MIDI, y lee perillas y botones por GPIO. Era el plan inicial.
+- **ESP32-S3** (or any board with **USB OTG in host mode**, such as a Teensy 4.1 or an RP2040 with USB host): it acts
+  as the "computer" for the POD, sends the session heartbeat every 5 s and the commands from
+  [`docs/protocol.md`](docs/protocol.md) (set a parameter, change model, read). Encoders or potentiometers for
+  the knobs, buttons for the blocks, a small SPI screen (ST7789, ILI9341) and WS2812 LED rings. The ESP-IDF USB Host
+  library or TinyUSB with its MIDI class is enough.
+- **Raspberry Pi** with a 4.3" screen: runs this same web controller in Chromium full screen, with Web MIDI, and reads
+  knobs and buttons through GPIO. That was the initial plan.
 
-Según el manual, el USB de la pedalera **es sólo de datos**: la POD no toma corriente por USB (va con su fuente de
-9 V o con pilas) y no funciona a través de un hub USB, así que la placa se conecta directo.
+According to the manual, the pedal's USB port **is data only**: the POD does not draw power over USB (it runs on its
+9 V supply or batteries) and doesn't work through a USB hub, so the board connects directly.
 
-## Qué hay
+## What's inside
 
-- **[`docs/protocolo.md`](docs/protocolo.md)**: el formato de los mensajes, el empaquetado de 7 bits, las órdenes
-  (cambiar un parámetro, cambiar de modelo, leer un parámetro, sesión) y la tabla de códigos de cada bloque y modelo.
-- **[`web/`](web)**: el controlador. Simula un controlador de piso con pantalla, perillas y botones; con
-  **CONECTAR POD** manda los cambios a la pedalera real por Web MIDI.
-- **[`herramientas/`](herramientas)**: utilidades de línea de comandos para macOS: mandar y escuchar SysEx
-  (`midi.swift`), mandar un parámetro (`pod.py`) y decodificar capturas de MIDI Monitor (`leer_captura.py`).
-- **[`docs/como-capturar.md`](docs/como-capturar.md)**: el paso a paso para mapear lo que falta.
+- **[`docs/protocol.md`](docs/protocol.md)**: message format, 7-bit packing, commands (set a parameter, change
+  model, read a parameter, session) and the code table for every block and model.
+- **[`web/`](web)**: the controller. It simulates a floor controller with a screen, knobs and buttons; with
+  **CONECTAR POD** (connect POD) it sends the changes to the real pedal through Web MIDI.
+- **[`herramientas/`](herramientas)**: command-line tools for macOS: send and listen to SysEx (`midi.swift`), send a
+  parameter (`pod.py`) and decode MIDI Monitor captures (`leer_captura.py`).
+- **[`docs/how-to-capture.md`](docs/how-to-capture.md)**: step by step to map what's missing.
 
-## Atajos y detalles
+## Shortcuts and details
 
-- Teclado: `1`–`7` elegir bloque, `Q W E R / A S D F` perillas (con Shift bajan), `Espacio` prender o apagar el bloque.
-- Hace falta Chrome o Edge porque Web MIDI con SysEx no anda en Safari ni Firefox, y hay que abrirlo con el servidor
-  (no con doble clic en `index.html`) porque los módulos de JavaScript no cargan desde `file://`.
+- Keyboard: `1`–`7` pick a block, `Q W E R / A S D F` knobs (with Shift they go down), `Space` turns the block on or off.
+- Chrome or Edge is required because Web MIDI with SysEx doesn't work in Safari or Firefox, and it has to be opened
+  through the server (not by double-clicking `index.html`) because JavaScript modules don't load from `file://`.
 
-## Cómo funciona, en una línea
+## How it works, in one line
 
-Cada orden es un SysEx de Line 6 (`F0 00 01 0C 25 07 4D 00 …`) con un contador, un tipo y datos empaquetados de a 7
-bytes. Cambiar una perilla son dos mensajes: un anuncio (orden 10) y el dato `<bloque> <parámetro> <tipo> <valor>`.
-El detalle está en [`docs/protocolo.md`](docs/protocolo.md).
+Every command is a Line 6 SysEx (`F0 00 01 0C 25 07 4D 00 …`) with a counter, a type and data packed in groups of 7
+bytes. Turning a knob takes two messages: an announcement (command 10) and the data
+`<block> <parameter> <type> <value>`. Details in [`docs/protocol.md`](docs/protocol.md).
 
-## Marcas, propiedad y responsabilidad
+## Trademarks, ownership and liability
 
-**La POD Express Bass no es mía: es un producto de Line 6.** Line 6, POD, POD Express, POD Express Bass y POD Express
-Edit son marcas registradas de Line 6, Inc. (Yamaha Guitar Group) y/o sus empresas relacionadas. Todos los demás
-nombres de productos y marcas que se mencionan (incluidos los de los amplificadores y efectos en los que se basan los
-modelos) **pertenecen a sus respectivos dueños, no a mí**.
+**The POD Express Bass is not mine: it's a Line 6 product.** Line 6, POD, POD Express, POD Express Bass and POD
+Express Edit are trademarks of Line 6, Inc. (Yamaha Guitar Group) and/or its related companies. All other product
+names and brands mentioned (including those of the amplifiers and effects the models are based on) **belong to their
+respective owners, not to me**.
 
-Este proyecto **no está afiliado, avalado ni patrocinado** por Line 6 ni por ningún otro fabricante. La información
-del protocolo sale sólo de observar los mensajes MIDI entre la app oficial y la pedalera; no se modificó ni se
-redistribuye software ni firmware de nadie.
+This project is **not affiliated with, endorsed or sponsored by** Line 6 or any other manufacturer. The protocol
+information comes only from observing the MIDI messages between the official app and the pedal; no one's software or
+firmware was modified or is redistributed.
 
-**Cada uno usa su pedalera como quiera y bajo su propia responsabilidad.** Este proyecto se comparte tal como está,
-sin garantías de ningún tipo: no me hago responsable por daños, pérdida de presets o configuraciones, fallas de
-funcionamiento ni por la pérdida de la garantía del fabricante que pudieran resultar de usarlo. Para soporte oficial
-del equipo, contactá a Line 6.
+**Everyone uses their pedal as they wish and at their own risk.** This project is provided as is, without warranty of
+any kind: I am not liable for any damage, loss of presets or settings, malfunction, or loss of the manufacturer's
+warranty that may result from using it. For official support, contact Line 6.
 
-## Licencia
+## License
 
-[MIT](LICENSE), sólo para el código y la documentación de este repositorio. Si lo completás o lo usás en otra cosa,
-me encantaría saberlo.
+[MIT](LICENSE), covering only the code and documentation in this repository. If you complete it or use it for
+something else, I'd love to hear about it.

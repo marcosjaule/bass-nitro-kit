@@ -4,8 +4,8 @@ What could be seen by observing the MIDI messages exchanged between POD Express 
 [MIDI Monitor](https://www.snoize.com/midimonitor/) on macOS), and verified by sending those same messages from a
 separate program. Nothing here is official: if something doesn't match your pedal, please open an issue.
 
-Tested in November 2026 with firmware 2.0 and POD Express Edit 1.10. Tools in [`herramientas/`](../../herramientas).
-Spanish version, with the original notes: [`docs/protocolo.md`](../protocolo.md).
+Tested in November 2026 with firmware 2.0 and POD Express Edit 1.10. Tools in [`herramientas/`](../herramientas).
+Spanish version, with the original notes: [`docs/es/protocolo.md`](es/protocolo.md).
 
 ## Connection
 - Over USB the pedal shows up as an **audio interface** ("POD Express Bass AUDIO", 4 in / 4 out, 48 kHz) and as a

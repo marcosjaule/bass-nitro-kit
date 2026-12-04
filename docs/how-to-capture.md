@@ -28,11 +28,11 @@ missing (Distortion, Cab, Mod/Delay) can be completed in an afternoon.
    It shows model changes, reads and replies, already unpacked.
 
 ## Adding it to the project
-- Add the codes to [`docs/en/protocol.md`](protocol.md) and [`docs/protocolo.md`](../protocolo.md) (model code,
+- Add the codes to [`docs/protocol.md`](protocol.md) and [`docs/es/protocolo.md`](es/protocolo.md) (model code,
   each parameter's code, type and range).
-- In [`web/datos/modelos.json`](../../web/datos/modelos.json), remove `"sinMapear": true` from the model, add its
+- In [`web/datos/modelos.json`](../web/datos/modelos.json), remove `"sinMapear": true` from the model, add its
   `codigo` and the list of `params` with their `codigo`, `tipo`, `min`, `max` and `def`.
-- In [`web/js/pod.js`](../../web/js/pod.js) add the block number to `NUM_BLOQUE` if it's a new block, and the codes to
+- In [`web/js/pod.js`](../web/js/pod.js) add the block number to `NUM_BLOQUE` if it's a new block, and the codes to
   `CODIGOS_MODELO`, `TIPOS` and `MODELOS`.
 - Test it against the pedal with the **CONECTAR POD** button in the web controller and send a pull request.
 
