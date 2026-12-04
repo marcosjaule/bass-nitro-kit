@@ -1,0 +1,1513 @@
+{
+ "nota": "Modelos de la POD Express Bass mapeados observando los mensajes MIDI entre POD Express Edit y la pedalera. Ver docs/protocolo.md.",
+ "modelos": [
+  {
+   "bloque": "SYNTH",
+   "id": "synth-octave",
+   "nombre": "OCTAVE",
+   "codigo": 627,
+   "params": [
+    {
+     "id": "Normal",
+     "nombre": "Normal",
+     "codigo": 551,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Octave",
+     "nombre": "Octave",
+     "codigo": 626,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.85,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -60,
+     "max": 6,
+     "def": 0
+    },
+    {
+     "id": "Tone",
+     "nombre": "Tone",
+     "codigo": 198,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "SYNTH",
+   "id": "synth-growl",
+   "nombre": "GROWL",
+   "codigo": 625,
+   "params": [
+    {
+     "id": "TempoSync1",
+     "nombre": "SYNC",
+     "codigo": 351,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 0,
+     "entero": true
+    },
+    {
+     "id": "Speed",
+     "nombre": "Speed",
+     "codigo": 431,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 15,
+     "def": 0.84,
+     "unidad": "Hz"
+    },
+    {
+     "id": "SyncSelect1",
+     "nombre": "Note",
+     "codigo": 352,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 18,
+     "def": 6,
+     "entero": true
+    },
+    {
+     "id": "Freq",
+     "nombre": "Freq",
+     "codigo": 621,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.39,
+     "escala10": true
+    },
+    {
+     "id": "Q",
+     "nombre": "Q",
+     "codigo": 624,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.84,
+     "escala10": true
+    },
+    {
+     "id": "Pitch",
+     "nombre": "Pitch",
+     "codigo": 622,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0,
+     "escala10": true
+    },
+    {
+     "id": "Mix",
+     "nombre": "Mix",
+     "codigo": 363,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -60,
+     "max": 6,
+     "def": 0
+    }
+   ]
+  },
+  {
+   "bloque": "SYNTH",
+   "id": "synth-string",
+   "nombre": "STRING",
+   "codigo": 623,
+   "params": [
+    {
+     "id": "TempoSync1",
+     "nombre": "SYNC",
+     "codigo": 351,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "entero": true
+    },
+    {
+     "id": "Speed",
+     "nombre": "Speed",
+     "codigo": 431,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 15,
+     "def": 0.69,
+     "unidad": "Hz"
+    },
+    {
+     "id": "SyncSelect1",
+     "nombre": "Note",
+     "codigo": 352,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 18,
+     "def": 6,
+     "entero": true
+    },
+    {
+     "id": "Freq",
+     "nombre": "Freq",
+     "codigo": 621,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.89,
+     "escala10": true
+    },
+    {
+     "id": "Attack",
+     "nombre": "Attack",
+     "codigo": 137,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Pitch",
+     "nombre": "Pitch",
+     "codigo": 622,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0,
+     "escala10": true
+    },
+    {
+     "id": "Mix",
+     "nombre": "Mix",
+     "codigo": 363,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -60,
+     "max": 6,
+     "def": 0
+    }
+   ]
+  },
+  {
+   "bloque": "SYNTH",
+   "id": "synth-mutant",
+   "nombre": "MUTANT",
+   "codigo": 620,
+   "params": [
+    {
+     "id": "Mode",
+     "nombre": "Mode",
+     "codigo": 440,
+     "tipo": "selector",
+     "min": 0,
+     "max": 2,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "Peak",
+     "nombre": "Peak",
+     "codigo": 616,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.8,
+     "escala10": true
+    },
+    {
+     "id": "Gain",
+     "nombre": "Gain",
+     "codigo": 99,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.15,
+     "escala10": true
+    },
+    {
+     "id": "Range",
+     "nombre": "Range",
+     "codigo": 617,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "Drive",
+     "nombre": "Drive",
+     "codigo": 1,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "Mix",
+     "nombre": "Mix",
+     "codigo": 363,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -60,
+     "max": 6,
+     "def": 0
+    }
+   ]
+  },
+  {
+   "bloque": "COMP",
+   "id": "comp-optical",
+   "nombre": "OPTICAL",
+   "codigo": 650,
+   "params": [
+    {
+     "id": "Compression",
+     "nombre": "Compress",
+     "codigo": 649,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Release",
+     "nombre": "Release",
+     "codigo": 635,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.25,
+     "escala10": true
+    },
+    {
+     "id": "Blend",
+     "nombre": "Mix",
+     "codigo": 139,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.65,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "COMP",
+   "id": "comp-la",
+   "nombre": "LA",
+   "codigo": 648,
+   "params": [
+    {
+     "id": "PeakReduction",
+     "nombre": "Peak Reduc.",
+     "codigo": 639,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.62,
+     "escala10": true
+    },
+    {
+     "id": "Gain",
+     "nombre": "Gain",
+     "codigo": 99,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.62,
+     "escala10": true
+    },
+    {
+     "id": "Type",
+     "nombre": "Type",
+     "codigo": 642,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 0.25,
+     "entero": true
+    },
+    {
+     "id": "Emphasis",
+     "nombre": "Emphasis",
+     "codigo": 646,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.09,
+     "escala10": true
+    },
+    {
+     "id": "Mix",
+     "nombre": "Mix",
+     "codigo": 363,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -120,
+     "max": 12,
+     "def": 0
+    }
+   ]
+  },
+  {
+   "bloque": "COMP",
+   "id": "comp-deluxe",
+   "nombre": "DELUXE",
+   "codigo": 638,
+   "params": [
+    {
+     "id": "Threshold",
+     "nombre": "Threshold",
+     "codigo": 601,
+     "tipo": "perilla",
+     "min": -60,
+     "max": 0,
+     "def": -37.1
+    },
+    {
+     "id": "Ratio",
+     "nombre": "Ratio",
+     "codigo": 628,
+     "tipo": "selector",
+     "min": 0,
+     "max": 5,
+     "def": 3,
+     "entero": true
+    },
+    {
+     "id": "Attack",
+     "nombre": "Attack",
+     "codigo": 137,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 0.2,
+     "def": 0.038
+    },
+    {
+     "id": "Release",
+     "nombre": "Release",
+     "codigo": 635,
+     "tipo": "perilla",
+     "min": 0.05,
+     "max": 2.5,
+     "def": 0.2
+    },
+    {
+     "id": "Mix",
+     "nombre": "Mix",
+     "codigo": 363,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -60,
+     "max": 36,
+     "def": 7
+    },
+    {
+     "id": "Knee",
+     "nombre": "Knee",
+     "codigo": 637,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 20,
+     "def": 6
+    }
+   ]
+  },
+  {
+   "bloque": "COMP",
+   "id": "comp-limiter",
+   "nombre": "LIMITER",
+   "codigo": 655,
+   "params": [
+    {
+     "id": "Gain",
+     "nombre": "Gain",
+     "codigo": 99,
+     "tipo": "perilla",
+     "min": -15,
+     "max": 15,
+     "def": 3
+    },
+    {
+     "id": "Threshold",
+     "nombre": "Threshold",
+     "codigo": 601,
+     "tipo": "perilla",
+     "min": -40,
+     "max": 22,
+     "def": -24
+    },
+    {
+     "id": "Ratio",
+     "nombre": "Ratio",
+     "codigo": 628,
+     "tipo": "perilla",
+     "min": 1,
+     "max": 40,
+     "def": 10,
+     "escala10": true
+    },
+    {
+     "id": "Attack",
+     "nombre": "Attack",
+     "codigo": 137,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 0.01999999955296516,
+     "def": 0
+    },
+    {
+     "id": "Release",
+     "nombre": "Release",
+     "codigo": 635,
+     "tipo": "perilla",
+     "min": 0.1000000014901161,
+     "max": 3,
+     "def": 0.1
+    },
+    {
+     "id": "Level",
+     "nombre": "Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": -20,
+     "max": 20,
+     "def": 10
+    },
+    {
+     "id": "Knee",
+     "nombre": "Knee",
+     "codigo": 637,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 20,
+     "def": 0.44
+    },
+    {
+     "id": "Mix",
+     "nombre": "Mix",
+     "codigo": 363,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "MOD/DLY",
+   "id": "mod-chorus",
+   "nombre": "CHORUS",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "MOD/DLY",
+   "id": "mod-flanger",
+   "nombre": "FLANGER",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "MOD/DLY",
+   "id": "mod-phaser",
+   "nombre": "PHASER",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "DIST",
+   "id": "dist-boost",
+   "nombre": "BOOST",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "DIST",
+   "id": "dist-overdrive",
+   "nombre": "OVERDRIVE",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "DIST",
+   "id": "dist-distort",
+   "nombre": "DISTORT",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "DIST",
+   "id": "dist-fuzz",
+   "nombre": "FUZZ",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "MOD/DLY",
+   "id": "mod-delay",
+   "nombre": "DELAY",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "MOD/DLY",
+   "id": "mod-looper",
+   "nombre": "LOOPER",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-1x15",
+   "nombre": "1x15",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-8x10",
+   "nombre": "8x10",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-2x15",
+   "nombre": "2x15",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-4x10",
+   "nombre": "4x10",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-4x10-b",
+   "nombre": "4x10 (B)",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-1x12",
+   "nombre": "1x12",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "CAB",
+   "id": "cab-6x10",
+   "nombre": "6x10",
+   "sinMapear": true,
+   "params": []
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-round",
+   "nombre": "ROUND",
+   "codigo": 124,
+   "params": [
+    {
+     "id": "Drive",
+     "nombre": "Drive",
+     "codigo": 1,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.45,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.65,
+     "escala10": true
+    },
+    {
+     "id": "LowMid",
+     "nombre": "Low Mid",
+     "codigo": 110,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "HighMid",
+     "nombre": "High Mid",
+     "codigo": 90,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.7,
+     "escala10": true
+    },
+    {
+     "id": "ChVol",
+     "nombre": "Ch Vol",
+     "codigo": 23,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Sag",
+     "nombre": "Sag",
+     "codigo": 27,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Hum",
+     "nombre": "Hum",
+     "codigo": 28,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Ripple",
+     "nombre": "Ripple",
+     "codigo": 29,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Bias",
+     "nombre": "Bias",
+     "codigo": 30,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.66,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "BiasX",
+     "nombre": "Bias X",
+     "codigo": 31,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-grit",
+   "nombre": "GRIT",
+   "codigo": 128,
+   "params": [
+    {
+     "id": "Drive",
+     "nombre": "Drive",
+     "codigo": 1,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.53,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.52,
+     "escala10": true
+    },
+    {
+     "id": "Mid",
+     "nombre": "Mid",
+     "codigo": 18,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.67,
+     "escala10": true
+    },
+    {
+     "id": "MidFreq",
+     "nombre": "Mid Freq",
+     "codigo": 130,
+     "tipo": "selector",
+     "min": 0,
+     "max": 2,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.68,
+     "escala10": true
+    },
+    {
+     "id": "ChVol",
+     "nombre": "Ch Vol",
+     "codigo": 23,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.8,
+     "escala10": true
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.9,
+     "escala10": true
+    },
+    {
+     "id": "Sag",
+     "nombre": "Sag",
+     "codigo": 27,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Hum",
+     "nombre": "Hum",
+     "codigo": 28,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.33,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Ripple",
+     "nombre": "Ripple",
+     "codigo": 29,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.375,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Bias",
+     "nombre": "Bias",
+     "codigo": 30,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "BiasX",
+     "nombre": "Bias X",
+     "codigo": 31,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-vintage",
+   "nombre": "VINTAGE",
+   "codigo": 114,
+   "params": [
+    {
+     "id": "Norm Drive",
+     "nombre": "Drive",
+     "codigo": 117,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.3,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Mid",
+     "nombre": "Mid",
+     "codigo": 18,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.68,
+     "escala10": true
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Bright",
+     "nombre": "Bright",
+     "codigo": 118,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "ChVol",
+     "nombre": "Ch Vol",
+     "codigo": 23,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.7,
+     "escala10": true
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Sag",
+     "nombre": "Sag",
+     "codigo": 27,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Hum",
+     "nombre": "Hum",
+     "codigo": 28,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Ripple",
+     "nombre": "Ripple",
+     "codigo": 29,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Bias",
+     "nombre": "Bias",
+     "codigo": 30,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "BiasX",
+     "nombre": "Bias X",
+     "codigo": 31,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "avanzado": true,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-punch",
+   "nombre": "PUNCH",
+   "codigo": 105,
+   "params": [
+    {
+     "id": "Drive",
+     "nombre": "Drive",
+     "codigo": 1,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.26,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.65,
+     "escala10": true
+    },
+    {
+     "id": "LowMid",
+     "nombre": "Low Mid",
+     "codigo": 110,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.25,
+     "escala10": true
+    },
+    {
+     "id": "HighMid",
+     "nombre": "High Mid",
+     "codigo": 90,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.7,
+     "escala10": true
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.6,
+     "escala10": true
+    },
+    {
+     "id": "ChVol",
+     "nombre": "Ch Vol",
+     "codigo": 23,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.88,
+     "escala10": true
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Boost",
+     "nombre": "Boost",
+     "codigo": 111,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.47,
+     "escala10": true
+    },
+    {
+     "id": "Contour",
+     "nombre": "Contour",
+     "codigo": 112,
+     "tipo": "llave",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-modern",
+   "nombre": "MODERN",
+   "codigo": 135,
+   "params": [
+    {
+     "id": "Drive",
+     "nombre": "Drive Gain",
+     "codigo": 1,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Level",
+     "nombre": "Drive Level",
+     "codigo": 138,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.6,
+     "escala10": true
+    },
+    {
+     "id": "Grunt",
+     "nombre": "Grunt",
+     "codigo": 136,
+     "tipo": "selector",
+     "min": 0,
+     "max": 2,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "Attack",
+     "nombre": "Attack",
+     "codigo": 137,
+     "tipo": "selector",
+     "min": 0,
+     "max": 2,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "Blend",
+     "nombre": "Drive Blend",
+     "codigo": 139,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": -20,
+     "max": 20,
+     "def": 0.5
+    },
+    {
+     "id": "LoMidFreq",
+     "nombre": "Lo Mid Freq",
+     "codigo": 153,
+     "tipo": "selector",
+     "min": 0,
+     "max": 2,
+     "def": 1,
+     "entero": true,
+     "escala10": true
+    },
+    {
+     "id": "LoMid",
+     "nombre": "Lo Mid",
+     "codigo": 159,
+     "tipo": "perilla",
+     "min": -15,
+     "max": 15,
+     "def": -3
+    },
+    {
+     "id": "HiMidFreq",
+     "nombre": "Hi Mid Freq",
+     "codigo": 161,
+     "tipo": "selector",
+     "min": 0,
+     "max": 2,
+     "def": 1,
+     "entero": true
+    },
+    {
+     "id": "HiMid",
+     "nombre": "Hi Mid",
+     "codigo": 85,
+     "tipo": "perilla",
+     "min": -15,
+     "max": 15,
+     "def": -15
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": -20,
+     "max": 20,
+     "def": 4
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "ChVol",
+     "nombre": "Ch Vol",
+     "codigo": 23,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.8,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-studio",
+   "nombre": "STUDIO",
+   "codigo": 98,
+   "params": [
+    {
+     "id": "Gain",
+     "nombre": "Gain",
+     "codigo": 99,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.32,
+     "escala10": true
+    },
+    {
+     "id": "Drive",
+     "nombre": "Drive",
+     "codigo": 1,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Mid",
+     "nombre": "Mid",
+     "codigo": 18,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Ch Vol",
+     "nombre": "Ch Vol",
+     "codigo": 25,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 1,
+     "escala10": true
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    },
+    {
+     "id": "Mid Freq",
+     "nombre": "Mid Freq",
+     "codigo": 103,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.5,
+     "escala10": true
+    }
+   ]
+  },
+  {
+   "bloque": "AMP",
+   "id": "amp-deep",
+   "nombre": "DEEP",
+   "codigo": 83,
+   "params": [
+    {
+     "id": "Drive",
+     "nombre": "Drive",
+     "codigo": 1,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.29,
+     "escala10": true
+    },
+    {
+     "id": "Bass",
+     "nombre": "Bass",
+     "codigo": 17,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.64,
+     "escala10": true
+    },
+    {
+     "id": "Mid",
+     "nombre": "Mid",
+     "codigo": 18,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.56,
+     "escala10": true
+    },
+    {
+     "id": "HighMid",
+     "nombre": "High Mid",
+     "codigo": 90,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.56,
+     "escala10": true
+    },
+    {
+     "id": "Treble",
+     "nombre": "Treble",
+     "codigo": 19,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.86,
+     "escala10": true
+    },
+    {
+     "id": "ChVol",
+     "nombre": "Ch Vol",
+     "codigo": 23,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.8,
+     "escala10": true
+    },
+    {
+     "id": "Master",
+     "nombre": "Master",
+     "codigo": 26,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.6,
+     "escala10": true
+    },
+    {
+     "id": "Sag",
+     "nombre": "Sag",
+     "codigo": 27,
+     "tipo": "perilla",
+     "min": 0,
+     "max": 1,
+     "def": 0.3,
+     "avanzado": true,
+     "escala10": true
+    },
+    {
+     "id": "Voice",
+     "nombre": "Voice",
+     "codigo": 61,
+     "tipo": "selector",
+     "min": 0,
+     "max": 4,
+     "def": 3,
+     "entero": true,
+     "escala10": true
+    }
+   ]
+  }
+ ]
+}

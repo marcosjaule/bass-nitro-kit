@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bajo Control · simulador</title>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <div class="escenario" id="escenario">
+    <!-- ====== El controlador (modelo de escritorio) ====== -->
+    <div class="equipo" id="equipo">
+      <div class="marca">BAJO CONTROL<span>ESCRITORIO · SIMULADOR</span></div>
+
+      <!-- Bloques: botones hexagonales en panal -->
+      <div class="columna-bloques">
+        <div class="rotulo">BLOQUES</div>
+        <div class="panal" id="panal"></div>
+        <div class="ayuda-chica">clic = editar<br>doble clic = prender / apagar</div>
+      </div>
+
+      <!-- Pantalla 4,3" 800×480 -->
+      <div class="pantalla-marco">
+        <div class="pantalla" id="pantalla" aria-live="polite"></div>
+        <div class="pantalla-nota">Pantalla 4,3" IPS · 800×480 · sin táctil</div>
+      </div>
+
+      <!-- Preset y utilidades -->
+      <div class="columna-derecha">
+        <div class="rotulo">PRESET</div>
+        <div class="fila">
+          <button class="boton" id="preset-ant" title="Preset anterior">◀</button>
+          <button class="boton" id="preset-sig" title="Preset siguiente">▶</button>
+        </div>
+        <button class="boton ancho" id="pagina">PÁGINA 1/1</button>
+        <button class="boton ancho" id="comparar" title="Mantener apretado: escuchar sin el efecto">ANTES / DESPUÉS</button>
+        <button class="boton ancho" id="restablecer" title="Vuelve el modelo a sus valores de fábrica">VALORES DE FÁBRICA</button>
+        <button class="boton ancho" id="conectar-pod" title="Manda los cambios a la POD Express real por USB (Chrome)">CONECTAR POD</button>
+      </div>
+
+      <!-- Modelos del bloque elegido -->
+      <div class="fila-modelos">
+        <div class="rotulo">MODELOS DEL BLOQUE</div>
+        <div class="modelos" id="modelos"></div>
+      </div>
+
+      <!-- Perillas del modelo + botones de función -->
+      <div class="fila-perillas">
+        <div class="rotulo">PERILLAS · se prenden según lo que use el modelo · rueda del mouse o arrastrar</div>
+        <div class="perillas" id="perillas"></div>
+      </div>
+      <div class="columna-funciones">
+        <div class="rotulo">FUNCIONES</div>
+        <div class="funciones" id="funciones"></div>
+      </div>
+    </div>
+
+    <!-- ====== Panel de personalización (sería la página web por WiFi) ====== -->
+    <aside class="panel" id="panel">
+      <h2>Personalizar</h2>
+      <p class="sub">En el equipo real esto se abre desde el celular por WiFi.</p>
+
+      <label>Tema
+        <select id="tema">
+          <option value="ambar">Oscuro · ámbar</option>
+          <option value="hielo">Oscuro · azul hielo</option>
+          <option value="crema">Vintage · crema</option>
+          <option value="mono">Monocromo</option>
+        </select>
+      </label>
+
+      <label>Pantalla del amplificador
+        <select id="estilo-amp">
+          <option value="clasico">Frente clásico</option>
+          <option value="analisis">Análisis (ecualización + saturación)</option>
+          <option value="caracter">Carácter (radar)</option>
+        </select>
+      </label>
+
+      <label class="check"><input type="checkbox" id="ayuda" checked> Mostrar ayuda de cada perilla (💡)</label>
+      <label class="check"><input type="checkbox" id="colores-bloque" checked> Perillas con el color del bloque</label>
+
+      <h3>Atajos de teclado</h3>
+      <ul class="atajos">
+        <li><b>1–7</b> elegir bloque</li>
+        <li><b>Q W E R / A S D F</b> perillas 1–8 (con <b>Shift</b> bajan)</li>
+        <li><b>Z X C V</b> funciones 1–4</li>
+        <li><b>← →</b> preset anterior / siguiente</li>
+        <li><b>Espacio</b> prender / apagar el bloque</li>
+      </ul>
+
+      <h3>Preset actual</h3>
+      <pre id="json-preset"></pre>
+    </aside>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

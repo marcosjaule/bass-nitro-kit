@@ -1,0 +1,5 @@
+.DS_Store
+._*
+herramientas/midi
+herramientas/.contador.json
+__pycache__/
