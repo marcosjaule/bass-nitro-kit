@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/logo.png" alt="Bass Nitro Kit" width="140"></p>
+
 # Bass Nitro Kit
 
 **Un kit de nitro para el motor de la POD Express Bass: control MIDI por USB + IA, desde el navegador.**
@@ -97,7 +99,7 @@ La POD sigue siendo el cerebro: el bajo entra en ella y el sonido sale de ella. 
 ## Capturas
 
 **Bass Nitro Kit** simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
-propia pantalla, y las perillas sólo se prenden si el modelo las usa.
+propia pantalla, y las perillas sólo se prenden si el modelo las usa. La interfaz está en castellano y en inglés (se elige en el panel de la derecha).
 
 ![El controlador con el amp GRIT](docs/img/controlador.png)
 

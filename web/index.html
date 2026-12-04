@@ -10,100 +10,107 @@
   <div class="escenario" id="escenario">
     <!-- ====== El controlador (modelo de escritorio) ====== -->
     <div class="equipo" id="equipo">
-      <div class="marca">BASS NITRO KIT<span>ESCRITORIO · SIMULADOR</span></div>
+      <div class="marca">BASS NITRO KIT<span data-i18n>ESCRITORIO · SIMULADOR</span></div>
 
       <!-- Bloques: botones hexagonales en panal -->
       <div class="columna-bloques">
-        <div class="rotulo">BLOQUES</div>
+        <div class="rotulo" data-i18n>BLOQUES</div>
         <div class="panal" id="panal"></div>
-        <div class="ayuda-chica">clic = editar<br>doble clic = prender / apagar</div>
+        <div class="ayuda-chica" data-i18n-html>clic = editar<br>doble clic = prender / apagar</div>
       </div>
 
       <!-- Pantalla 4,3" 800×480 -->
       <div class="pantalla-marco">
         <div class="pantalla" id="pantalla" aria-live="polite"></div>
-        <div class="pantalla-nota">Pantalla 4,3" IPS · 800×480 · sin táctil</div>
+        <div class="pantalla-nota" data-i18n>Pantalla 4,3" IPS · 800×480 · sin táctil</div>
       </div>
 
       <!-- Preset y utilidades -->
       <div class="columna-derecha">
         <div class="rotulo">PRESET</div>
         <div class="fila">
-          <button class="boton" id="preset-ant" title="Preset anterior">◀</button>
-          <button class="boton" id="preset-sig" title="Preset siguiente">▶</button>
+          <button class="boton" id="preset-ant" title="Preset anterior" data-i18n-title>◀</button>
+          <button class="boton" id="preset-sig" title="Preset siguiente" data-i18n-title>▶</button>
         </div>
         <button class="boton ancho" id="pagina">PÁGINA 1/1</button>
-        <button class="boton ancho" id="comparar" title="Mantener apretado: escuchar sin el efecto">ANTES / DESPUÉS</button>
-        <button class="boton ancho" id="restablecer" title="Vuelve el modelo a sus valores de fábrica">VALORES DE FÁBRICA</button>
-        <button class="boton ancho" id="conectar-pod" title="Manda los cambios a la POD Express real por USB (Chrome)">CONECTAR POD</button>
+        <button class="boton ancho" id="comparar" title="Mantener apretado: escuchar sin el efecto" data-i18n-title data-i18n>ANTES / DESPUÉS</button>
+        <button class="boton ancho" id="restablecer" title="Vuelve el modelo a sus valores de fábrica" data-i18n-title data-i18n>VALORES DE FÁBRICA</button>
+        <button class="boton ancho" id="conectar-pod" title="Manda los cambios a la POD Express real por USB (Chrome)" data-i18n-title>CONECTAR POD</button>
       </div>
 
       <!-- Modelos del bloque elegido -->
       <div class="fila-modelos">
-        <div class="rotulo">MODELOS DEL BLOQUE</div>
+        <div class="rotulo" data-i18n>MODELOS DEL BLOQUE</div>
         <div class="modelos" id="modelos"></div>
       </div>
 
       <!-- Perillas del modelo + botones de función -->
       <div class="fila-perillas">
-        <div class="rotulo">PERILLAS · se prenden según lo que use el modelo · rueda del mouse o arrastrar</div>
+        <div class="rotulo" data-i18n>PERILLAS · se prenden según lo que use el modelo · rueda del mouse o arrastrar</div>
         <div class="perillas" id="perillas"></div>
       </div>
       <div class="columna-funciones">
-        <div class="rotulo">FUNCIONES</div>
+        <div class="rotulo" data-i18n>FUNCIONES</div>
         <div class="funciones" id="funciones"></div>
       </div>
     </div>
 
     <!-- ====== Panel de personalización (sería la página web por WiFi) ====== -->
     <aside class="panel" id="panel">
-      <h2>Personalizar</h2>
-      <p class="sub">En el equipo real esto se abre desde el celular por WiFi.</p>
+      <h2 data-i18n>Personalizar</h2>
+      <p class="sub" data-i18n>En el equipo real esto se abre desde el celular por WiFi.</p>
 
-      <label>Tema
+      <label>Idioma / Language
+        <select id="idioma">
+          <option value="es">Español</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+
+      <label><span data-i18n>Tema</span>
         <select id="tema">
-          <option value="ambar">Oscuro · ámbar</option>
-          <option value="hielo">Oscuro · azul hielo</option>
-          <option value="crema">Vintage · crema</option>
-          <option value="mono">Monocromo</option>
+          <option value="ambar" data-i18n>Oscuro · ámbar</option>
+          <option value="hielo" data-i18n>Oscuro · azul hielo</option>
+          <option value="crema" data-i18n>Vintage · crema</option>
+          <option value="mono" data-i18n>Monocromo</option>
         </select>
       </label>
 
-      <label>Pantalla del amplificador
+      <label><span data-i18n>Pantalla del amplificador</span>
         <select id="estilo-amp">
-          <option value="clasico">Frente clásico</option>
-          <option value="analisis">Análisis (ecualización + saturación)</option>
-          <option value="caracter">Carácter (radar)</option>
+          <option value="clasico" data-i18n>Frente clásico</option>
+          <option value="analisis" data-i18n>Análisis (ecualización + saturación)</option>
+          <option value="caracter" data-i18n>Carácter (radar)</option>
         </select>
       </label>
 
-      <label class="check"><input type="checkbox" id="ayuda" checked> Mostrar ayuda de cada perilla (💡)</label>
-      <label class="check"><input type="checkbox" id="colores-bloque" checked> Perillas con el color del bloque</label>
+      <label class="check"><input type="checkbox" id="ayuda" checked> <span data-i18n>Mostrar ayuda de cada perilla (💡)</span></label>
+      <label class="check"><input type="checkbox" id="colores-bloque" checked> <span data-i18n>Perillas con el color del bloque</span></label>
 
-      <h3>Atajos de teclado</h3>
+      <h3 data-i18n>Atajos de teclado</h3>
       <ul class="atajos">
-        <li><b>1–7</b> elegir bloque</li>
-        <li><b>Q W E R / A S D F</b> perillas 1–8 (con <b>Shift</b> bajan)</li>
-        <li><b>Z X C V</b> funciones 1–4</li>
-        <li><b>← →</b> preset anterior / siguiente</li>
-        <li><b>Espacio</b> prender / apagar el bloque</li>
+        <li data-i18n-html><b>1–7</b> elegir bloque</li>
+        <li data-i18n-html><b>Q W E R / A S D F</b> perillas 1–8 (con <b>Shift</b> bajan)</li>
+        <li data-i18n-html><b>Z X C V</b> funciones 1–4</li>
+        <li data-i18n-html><b>← →</b> preset anterior / siguiente</li>
+        <li data-i18n-html><b>Espacio</b> prender / apagar el bloque</li>
       </ul>
 
-      <h3>Presets <span class="en-desarrollo">EN DESARROLLO</span></h3>
+      <h3>Presets <span class="en-desarrollo" data-i18n>EN DESARROLLO</span></h3>
       <p class="sub" id="cuenta-presets"></p>
       <div class="botonera">
-        <button id="nuevo-preset" title="Copia el preset actual como uno nuevo">Nuevo</button>
-        <button id="borrar-preset" title="Borra el preset actual">Borrar</button>
-        <button id="exportar" title="Baja todos los presets en un archivo JSON">Exportar</button>
+        <button id="nuevo-preset" title="Copia el preset actual como uno nuevo" data-i18n-title data-i18n>Nuevo</button>
+        <button id="borrar-preset" title="Borra el preset actual" data-i18n-title data-i18n>Borrar</button>
+        <button id="exportar" title="Baja todos los presets en un archivo JSON" data-i18n-title data-i18n>Exportar</button>
       </div>
-      <textarea id="importar-texto" rows="5" placeholder="Pegá acá un preset en JSON (por ejemplo, el que te devuelve ChatGPT con el prompt de docs/ai-prompt.md) o un archivo exportado."></textarea>
+      <textarea id="importar-texto" rows="5" data-i18n-placeholder placeholder="Pegá acá un preset en JSON (por ejemplo, el que te devuelve ChatGPT con el prompt de docs/ai-prompt.md) o un archivo exportado."></textarea>
       <div class="botonera">
-        <button id="importar" class="principal">Importar</button>
-        <label class="boton-archivo">Abrir archivo<input type="file" id="importar-archivo" accept=".json,application/json" hidden></label>
+        <button id="importar" class="principal" data-i18n>Importar</button>
+        <label class="boton-archivo"><span data-i18n>Abrir archivo</span><input type="file" id="importar-archivo" accept=".json,application/json" hidden></label>
       </div>
       <p class="sub" id="importar-aviso"></p>
 
-      <h3>Preset actual</h3>
+      <h3 data-i18n>Preset actual</h3>
       <pre id="json-preset"></pre>
     </aside>
   </div>

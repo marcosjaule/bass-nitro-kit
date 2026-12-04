@@ -1,5 +1,6 @@
 // Conexión real con la POD Express Bass por USB (Web MIDI, Chrome).
 // Protocolo en ../../docs/protocol.md. Sólo se mandan los parámetros con código conocido.
+import { t } from "./i18n.js";
 
 const CABECERA = [0xF0, 0x00, 0x01, 0x0C, 0x25, 0x07, 0x4D, 0x00];
 const NUM_BLOQUE = { GATE: 0, AMP: 2, CAB: 3, COMP: 4, SYNTH: 5 };
@@ -94,7 +95,7 @@ function recibir(e) {
 
 export async function conectar(aviso, confirmar = () => {}) {
   alCambiar = aviso; alConfirmar = confirmar;
-  if (!navigator.requestMIDIAccess) throw new Error("Este navegador no tiene Web MIDI (usá Chrome).");
+  if (!navigator.requestMIDIAccess) throw new Error(t("Este navegador no tiene Web MIDI (usá Chrome)."));
   const acceso = await navigator.requestMIDIAccess({ sysex: true });
   const buscar = () => [...acceso.outputs.values()].find((o) => /POD Express/i.test(o.name)) || null;
   const buscarEntrada = () => [...acceso.inputs.values()].find((i) => /POD Express/i.test(i.name)) || null;
@@ -106,7 +107,7 @@ export async function conectar(aviso, confirmar = () => {}) {
     if (nueva && nueva !== entrada) { entrada = nueva; entrada.onmidimessage = recibir; }
     alCambiar(!!salida);
   };
-  if (!salida) throw new Error("No encuentro la POD Express por USB. ¿Está conectada y prendida?");
+  if (!salida) throw new Error(t("No encuentro la POD Express por USB. ¿Está conectada y prendida?"));
   clearInterval(latido);
   latido = setInterval(() => salida && salida.send(mensaje(0x07, [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])), 5000);
   alCambiar(true);

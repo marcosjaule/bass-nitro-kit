@@ -1,6 +1,7 @@
 // Catálogo de modelos, formato de valores, ayudas y asignación de controles.
 // Los modelos salen de datos/modelos.json: los mapeados observando los mensajes MIDI (see docs/protocol.md).
 // Los que tienen "sinMapear" todavía no tienen códigos: se muestran pero no se mandan a la pedalera.
+import { t, segun } from "./i18n.js";
 
 export const BLOQUES = ["GATE", "COMP", "SYNTH", "DIST", "AMP", "CAB", "MOD/DLY"];
 export const COLOR_BLOQUE = {
@@ -48,10 +49,10 @@ export function formato(p, v) {
   if (v === undefined || v === null) return "—";
   if (p.id === "SyncSelect1") return SUBDIVISIONES[Math.round(v) - 1] || "—";
   if (p.tipo === "llave") {
-    if (p.id === "TempoSync1") return v ? "Con tempo" : "Libre";
-    return v ? "Sí" : "No";
+    if (p.id === "TempoSync1") return t(v ? "Con tempo" : "Libre");
+    return t(v ? "Sí" : "No");
   }
-  if (p.tipo === "selector") return `${Math.round(v - p.min) + 1} de ${p.max - p.min + 1}`;
+  if (p.tipo === "selector") return t("{a} de {b}", { a: Math.round(v - p.min) + 1, b: p.max - p.min + 1 });
   if (p.id === "LowCut" || p.id === "HighCut") return v >= 1000 ? `${(v / 1000).toFixed(1)} kHz` : `${Math.round(v)} Hz`;
   if (p.id === "Time") return `${Math.round(v * 1000)} ms`;
   if (esDb(p)) return `${v.toFixed(1)} dB`;
@@ -124,4 +125,43 @@ const AYUDA = {
   HighCut: "Corta los agudos del gabinete: más bajo = sonido más oscuro.",
   Playback: "Volumen de lo grabado en el looper.", Overdub: "Cuánto se conserva al grabar encima.",
 };
-export const ayuda = (p) => (p ? AYUDA[p.id] || "" : "");
+const AYUDA_EN = {
+  Threshold: "The level where it starts working. Lower = it acts on more notes.",
+  Decay: "How long the gate takes to close. Short cuts tight; long lets notes breathe.",
+  Drive: "How hard you push the input. More = more grit and natural compression.",
+  Gain: "How much signal goes into the effect. More = more saturation.",
+  Bass: "Low end. Raise it for weight; too much and it muddies up with the kick.",
+  Mid: "Mids: what makes the bass cut through the band.",
+  LowMid: "Low mids: warmth and body.", HighMid: "High mids: attack and definition.",
+  LoMid: "Low mids: warmth and body.", HiMid: "High mids: attack and definition.",
+  Treble: "Highs: the sparkle and click of your pick or fingers.",
+  ChVol: "Channel volume: match levels between presets.",
+  Master: "Not just volume: turned up, the power amp saturates and fattens the tone.",
+  Sag: "How much the power supply «gives». More = softer, more compressed response.",
+  Hum: "Mains hum in the background, for realism.",
+  Ripple: "Power supply ripple: a touch of tube dirt.",
+  Bias: "Tube operating point: colder or hotter.", BiasX: "How the bias shifts when you dig in hard.",
+  Tone: "Tone: brighter to the right, darker to the left.",
+  Level: "Block output level. Match it to the sound without the effect.",
+  Mix: "Balance between the dry signal and the effect.",
+  Blend: "Blends the clean and processed signal: on bass it keeps the low end.",
+  Rate: "Modulation speed.", Depth: "Depth: how noticeable the modulation is.",
+  SyncSelect1: "Tempo subdivision: the effect locks to the song.",
+  Feedback: "How many repeats. Higher = the repeats take longer to fade out.",
+  Time: "Time between repeats.",
+  Compression: "How much it compresses: more = more even notes and more sustain.",
+  PeakReduction: "How much it pulls down the peaks.", Release: "How long it takes to let go after compressing.",
+  Attack: "How long before it starts compressing: slow lets the initial pluck through.",
+  Ratio: "For every X dB over the threshold, 1 comes out. Higher = more even.",
+  Knee: "Knee: soft = eases in gradually; hard = kicks in all at once.",
+  Octave: "Level of the octave below.", Normal: "Level of your original signal.",
+  Presence: "Presence: upper highs, the air in the tone.",
+  Sustain: "Fuzz sustain: how long it holds and how much it saturates.",
+  Spread: "Stereo width.", Regen: "Regeneration: makes the effect more pronounced.",
+  Width: "Sweep width.", Manual: "Center point of the sweep.",
+  Headroom: "Headroom before the effect starts to clip.",
+  LowCut: "Cuts the cabinet's deepest lows (cleans up the mud).",
+  HighCut: "Cuts the cabinet's highs: lower = darker tone.",
+  Playback: "Volume of what the looper recorded.", Overdub: "How much is kept when you overdub.",
+};
+export const ayuda = (p) => (p ? segun(AYUDA[p.id], { en: AYUDA_EN[p.id] }) || "" : "");

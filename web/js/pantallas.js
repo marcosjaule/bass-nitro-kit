@@ -1,7 +1,8 @@
 // Dibuja la pantalla de 800×480 (SVG) según el bloque y el modelo elegidos.
 // Los colores salen de variables CSS del tema (por eso se usan en style="…", no en atributos).
 import { BLOQUES, COLOR_BLOQUE, normal, formato, ayuda, SUBDIV_NEGRAS, modelo as buscarModelo } from "./modelo.js";
-import { TEXTOS, renglones } from "./textos.js";
+import { textoModelo, renglones } from "./textos.js";
+import { t as tr } from "./i18n.js";   // "t" se usa mucho como variable local (tiempo)
 
 const W = 800, H = 480;
 const T = "var(--texto)", TEN = "var(--tenue)", LIN = "var(--linea)", AC = "var(--acento)";
@@ -36,8 +37,8 @@ function perillaPantalla(cx, cy, r, n, etiqueta, valorTxt, color, tag) {
 function encabezado(c) {
   const { estado } = c;
   let s = `<rect x="0" y="0" width="${W}" height="30" style="fill:rgba(127,127,127,.07)"/>`;
-  s += txt(14, 20, `${String(estado.indice + 1).padStart(2, "0")} · ${esc(estado.preset.nombre.toUpperCase())}`, { tam: 12.5, color: TEN, esp: 1.5, peso: 700 });
-  s += txt(W - 14, 20, `♩ ${estado.preset.tempo} BPM${c.paginas > 1 ? ` · pág. ${c.pagina + 1}/${c.paginas}` : ""}`, { tam: 12.5, color: TEN, anc: "end" });
+  s += txt(14, 20, `${String(estado.indice + 1).padStart(2, "0")} · ${esc(tr(estado.preset.nombre).toUpperCase())}`, { tam: 12.5, color: TEN, esp: 1.5, peso: 700 });
+  s += txt(W - 14, 20, `♩ ${estado.preset.tempo} BPM${c.paginas > 1 ? tr(" · pág. {a}/{b}", { a: c.pagina + 1, b: c.paginas }) : ""}`, { tam: 12.5, color: TEN, anc: "end" });
   return s;
 }
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -49,18 +50,18 @@ function pie(c) {
     return `<rect x="0" y="446" width="${W}" height="34" style="fill:rgba(127,127,127,.08)"/>` +
       txt(14, 468, `💡 <tspan font-weight="800" style="fill:${COLOR_BLOQUE[c.bloque]}">${p.nombre}</tspan>  ${ayuda(p)}`, { tam: 12.5, color: T });
   }
-  return txt(14, 468, `P = perilla · F = botón de función${c.paginas > 1 ? " · PÁGINA cambia a los ajustes finos" : ""}`, { tam: 11.5, color: TEN });
+  return txt(14, 468, tr("P = perilla · F = botón de función") + (c.paginas > 1 ? tr(" · PÁGINA cambia a los ajustes finos") : ""), { tam: 11.5, color: TEN });
 }
 
 // ---------- explicación del efecto (qué imita y cómo usarlo)
 function explicacion(c, x, y, w, h) {
   const col = COLOR_BLOQUE[c.bloque];
-  const titulo = c.m.sinMapear ? "TODAVÍA SIN MAPEAR · SÓLO SE MUESTRA" : `${c.bloque} · ${c.m.nombre}`;
+  const titulo = c.m.sinMapear ? tr("TODAVÍA SIN MAPEAR · SÓLO SE MUESTRA") : `${c.bloque} · ${c.m.nombre}`;
   let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" style="fill:rgba(127,127,127,.08);stroke:${LIN}"/>`;
   s += `<rect x="${x}" y="${y + 10}" width="4" height="${h - 20}" rx="2" style="fill:${col}"/>`;
   s += txt(x + 16, y + 21, esc(titulo), { tam: 10.5, peso: 800, color: col, esp: 1 });
   const maxL = Math.floor((h - 34) / 17);
-  renglones(TEXTOS[c.m.id] || "", Math.floor((w - 30) / 5.75)).slice(0, maxL)
+  renglones(textoModelo(c.m.id), Math.floor((w - 30) / 5.75)).slice(0, maxL)
     .forEach((l, i) => { s += txt(x + 16, y + 41 + i * 17, esc(l), { tam: 12.2, color: T }); });
   return s;
 }
@@ -176,7 +177,7 @@ function graficoCompresor(c, x, y, w, h) {
   else { thr = Math.max(-60, Math.min(0, val(c, "Threshold"))); ratio = val(c, "Ratio") ?? 10; }
   const g = Math.min(h - 30, 250), gx = x + 8, gy = y + 18;
   const P = (i, o) => [gx + g * (i + 60) / 60, gy + g - g * (o + 60) / 60];
-  let s = caja(gx, gy, g, g) + txt(gx, gy - 6, "ENTRADA → SALIDA (dB)", { tam: 10, color: TEN, esp: 1.2 });
+  let s = caja(gx, gy, g, g) + txt(gx, gy - 6, tr("ENTRADA → SALIDA (dB)"), { tam: 10, color: TEN, esp: 1.2 });
   for (let d = -48; d < 0; d += 12) { const [X] = P(d, 0), [, Y] = P(0, d); s += `<line x1="${X}" y1="${gy}" x2="${X}" y2="${gy + g}" style="stroke:${LIN}"/><line x1="${gx}" y1="${Y}" x2="${gx + g}" y2="${Y}" style="stroke:${LIN}"/>`; }
   s += linea([P(-60, -60), P(0, 0)], "rgba(127,127,127,.4)", 1.2, 'stroke-dasharray="4 4"');
   const curva = [];
@@ -189,10 +190,10 @@ function graficoCompresor(c, x, y, w, h) {
   s += linea(curva, COLOR_BLOQUE.COMP, 3.2);
   const [tx, ty] = P(thr, thr);
   s += `<line x1="${r1(tx)}" y1="${gy}" x2="${r1(tx)}" y2="${gy + g}" style="stroke:#ff6b6b;stroke-dasharray:3 4"/><circle cx="${r1(tx)}" cy="${r1(ty)}" r="5" style="fill:var(--fondo-pantalla);stroke:${T};stroke-width:2"/>`;
-  s += txt(tx + 6, gy + 14, `umbral ${thr.toFixed(0)} dB`, { tam: 10, color: "#ff6b6b", peso: 700 });
+  s += txt(tx + 6, gy + 14, tr("umbral {n} dB", { n: thr.toFixed(0) }), { tam: 10, color: "#ff6b6b", peso: 700 });
   // notas antes / después
   const bx = gx + g + 26, bw = x + w - bx;
-  s += txt(bx, gy - 6, "TUS NOTAS · ANTES Y DESPUÉS", { tam: 10, color: TEN, esp: 1.2 });
+  s += txt(bx, gy - 6, tr("TUS NOTAS · ANTES Y DESPUÉS"), { tam: 10, color: TEN, esp: 1.2 });
   const golpes = [-6, -28, -12, -34, -4, -22, -16, -38];
   const paso = bw / golpes.length;
   golpes.forEach((g0, j) => {
@@ -202,7 +203,7 @@ function graficoCompresor(c, x, y, w, h) {
     s += `<rect x="${r1(X)}" y="${r1(gy + g - hA)}" width="${r1(paso * .38)}" height="${r1(hA)}" rx="2" style="fill:rgba(127,127,127,.5)"/>`;
     s += `<rect x="${r1(X + paso * .42)}" y="${r1(gy + g - hD)}" width="${r1(paso * .38)}" height="${r1(hD)}" rx="2" style="fill:${COLOR_BLOQUE.COMP}"/>`;
   });
-  s += txt(bx, gy + g + 18, `gris = sin compresor · color = con compresor · ${ratio.toFixed(ratio < 10 ? 1 : 0)}:1`, { tam: 10.5, color: TEN });
+  s += txt(bx, gy + g + 18, tr("gris = sin compresor · color = con compresor · {r}:1", { r: ratio.toFixed(ratio < 10 ? 1 : 0) }), { tam: 10.5, color: TEN });
   return s;
 }
 
@@ -216,16 +217,16 @@ function graficoDistorsion(c, x, y, w, h) {
     return linea(pts, color, 2.6);
   };
   const ww = (w - 16) / 2, hh = 120;
-  let s = caja(x, y + 12, ww, hh) + txt(x + 8, y + 28, "ENTRA · tu nota limpia", { tam: 10, color: TEN });
+  let s = caja(x, y + 12, ww, hh) + txt(x + 8, y + 28, tr("ENTRA · tu nota limpia"), { tam: 10, color: TEN });
   s += onda(x + 8, y + 34, ww - 16, hh - 30, Math.sin, "rgba(127,127,127,.8)");
-  s += caja(x + ww + 16, y + 12, ww, hh) + txt(x + ww + 24, y + 28, `SALE · recortada (${Math.round(d * 100)}%)`, { tam: 10, color: TEN });
+  s += caja(x + ww + 16, y + 12, ww, hh) + txt(x + ww + 24, y + 28, tr("SALE · recortada ({n}%)", { n: Math.round(d * 100) }), { tam: 10, color: TEN });
   s += onda(x + ww + 24, y + 34, ww - 16, hh - 30, f, COLOR_BLOQUE.DIST);
   // armónicos
   const N = 256, xs = Array.from({ length: N }, (_, n) => f(2 * Math.PI * n / N));
   const mags = [];
   for (let k2 = 1; k2 <= 9; k2++) { let re = 0, im = 0; xs.forEach((v, n) => { re += v * Math.cos(2 * Math.PI * k2 * n / N); im += v * Math.sin(2 * Math.PI * k2 * n / N); }); mags.push(Math.hypot(re, im) / (N / 2)); }
   const hy = y + hh + 30, hh2 = h - hh - 40;
-  s += caja(x, hy, w, hh2) + txt(x + 8, hy + 16, "ARMÓNICOS QUE SE SUMAN · blanco = la nota · color = lo que agrega", { tam: 10, color: TEN });
+  s += caja(x, hy, w, hh2) + txt(x + 8, hy + 16, tr("ARMÓNICOS QUE SE SUMAN · blanco = la nota · color = lo que agrega"), { tam: 10, color: TEN });
   mags.forEach((m, i) => {
     const bh = (hh2 - 38) * Math.sqrt(Math.max(m, 0) / mags[0]);
     const X = x + 24 + i * ((w - 48) / 9);
@@ -239,19 +240,19 @@ function graficoModulacion(c, x, y, w, h) {
   const sync = c.v.TempoSync1 === 1;
   const rate = sync ? 4 / (SUBDIV_NEGRAS[(c.v.SyncSelect1 || 6) - 1] || 1) : 0.6 + n01(c, "Rate") * 7;
   const depth = n01(c, "Depth", "Width");
-  let s = caja(x, y + 12, w, 110) + txt(x + 8, y + 28, `MODULACIÓN · ${sync ? "sigue el tempo" : "velocidad libre"} · profundidad ${Math.round(depth * 100)}%`, { tam: 10, color: TEN });
+  let s = caja(x, y + 12, w, 110) + txt(x + 8, y + 28, tr("MODULACIÓN · {modo} · profundidad {n}%", { modo: tr(sync ? "sigue el tempo" : "velocidad libre"), n: Math.round(depth * 100) }), { tam: 10, color: TEN });
   const pts = []; for (let i = 0; i <= 200; i++) pts.push([x + 10 + (w - 20) * i / 200, y + 74 - 38 * depth * Math.sin(2 * Math.PI * rate * .5 * i / 200)]);
   s += `<line x1="${x + 10}" y1="${y + 74}" x2="${x + w - 10}" y2="${y + 74}" style="stroke:${LIN}"/>` + linea(pts, col, 2.6);
   const gy = y + 136, gh = h - 136;
   if (tipo === "CHORUS") {
-    s += caja(x, gy, w, gh) + txt(x + 8, gy + 16, "TU SEÑAL Y SU COPIA DESAFINADA APENAS", { tam: 10, color: TEN });
+    s += caja(x, gy, w, gh) + txt(x + 8, gy + 16, tr("TU SEÑAL Y SU COPIA DESAFINADA APENAS"), { tam: 10, color: TEN });
     const a = [], b = [];
     for (let i = 0; i <= 200; i++) { const t = i / 200; a.push([x + 10 + (w - 20) * t, gy + gh / 2 + 6 - 34 * Math.sin(2 * Math.PI * 3 * t)]); b.push([x + 10 + (w - 20) * t, gy + gh / 2 + 6 - 34 * Math.sin(2 * Math.PI * 3 * t - .5 - depth * .9 * Math.sin(2 * Math.PI * t))]); }
     s += linea(a, "rgba(127,127,127,.8)", 2.2) + linea(b, col, 2.2);
   } else {
     // flanger / phaser: respuesta en frecuencia con huecos (peine)
     const notches = tipo === "PHASER" ? 2 : 6, centro = n01(c, "Manual") || .5;
-    s += caja(x, gy, w, gh) + txt(x + 8, gy + 16, `${tipo === "PHASER" ? "LOS HUECOS QUE SE MUEVEN (PHASER)" : "EL PEINE DE FRECUENCIAS (FLANGER)"} · se desplazan con la modulación`, { tam: 10, color: TEN });
+    s += caja(x, gy, w, gh) + txt(x + 8, gy + 16, tr("{titulo} · se desplazan con la modulación", { titulo: tr(tipo === "PHASER" ? "LOS HUECOS QUE SE MUEVEN (PHASER)" : "EL PEINE DE FRECUENCIAS (FLANGER)") }), { tam: 10, color: TEN });
     const pts2 = [];
     for (let i = 0; i <= 300; i++) { const t = i / 300; const ph = 2 * Math.PI * notches * (t * (0.6 + centro * .8)); pts2.push([x + 10 + (w - 20) * t, gy + 28 + (gh - 40) * (0.5 - 0.5 * Math.cos(ph)) * (0.3 + 0.7 * depth)]); }
     s += linea(pts2, col, 2.4);
@@ -266,7 +267,7 @@ function graficoDelay(c, x, y, w, h) {
   const fb = n01(c, "Feedback"), mix = n01(c, "Mix");
   const total = negra * 8, base = y + h - 30, hmax = h - 80;
   const px = (sec) => x + 24 + (w - 48) * sec / total;
-  let s = caja(x, y + 6, w, h - 6) + txt(x + 10, y + 24, "REPETICIONES · 2 COMPASES", { tam: 10, color: TEN, esp: 1 });
+  let s = caja(x, y + 6, w, h - 6) + txt(x + 10, y + 24, tr("REPETICIONES · 2 COMPASES"), { tam: 10, color: TEN, esp: 1 });
   for (let k = 0; k <= 8; k++) {
     s += `<line x1="${r1(px(negra * k))}" y1="${y + 36}" x2="${r1(px(negra * k))}" y2="${base}" style="stroke:${k % 4 === 0 ? "rgba(127,127,127,.45)" : LIN};stroke-width:${k % 4 === 0 ? 2 : 1}"/>`;
     if (k < 8) s += txt(px(negra * k) + 4, base + 16, (k % 4) + 1, { tam: 10, color: TEN });
@@ -278,7 +279,7 @@ function graficoDelay(c, x, y, w, h) {
     s += `<rect x="${r1(X - 5)}" y="${r1(base - hh)}" width="10" height="${r1(hh)}" rx="3" style="fill:${col};opacity:${r1(.35 + .65 * amp)}"/>`;
     amp *= fb; k++;
   }
-  s += txt(x + w - 10, y + 24, `${sync ? "con tempo · " : ""}${Math.round(t * 1000)} ms · ${k - 1} repeticiones audibles`, { tam: 11, color: T, anc: "end" });
+  s += txt(x + w - 10, y + 24, (sync ? tr("con tempo · ") : "") + tr("{ms} ms · {n} repeticiones audibles", { ms: Math.round(t * 1000), n: k - 1 }), { tam: 11, color: T, anc: "end" });
   return s;
 }
 
@@ -287,20 +288,20 @@ function graficoSynth(c, x, y, w, h) {
   let s = caja(x, y + 6, w, h - 6);
   if (c.m.nombre === "OCTAVE") {
     const nN = n01(c, "Normal"), nO = n01(c, "Octave");
-    s += txt(x + 10, y + 24, "TU NOTA + LA OCTAVA DE ABAJO", { tam: 10, color: TEN });
+    s += txt(x + 10, y + 24, tr("TU NOTA + LA OCTAVA DE ABAJO"), { tam: 10, color: TEN });
     const a = [], b = [], sum = [];
     for (let i = 0; i <= 240; i++) { const t = i / 240; const v1 = nN * Math.sin(2 * Math.PI * 4 * t), v2 = nO * Math.sin(2 * Math.PI * 2 * t); a.push([x + 12 + (w - 24) * t, y + h * .27 - 26 * v1]); b.push([x + 12 + (w - 24) * t, y + h * .56 - 26 * v2]); sum.push([x + 12 + (w - 24) * t, y + h * .85 - 17 * (v1 + v2)]); }
-    s += txt(x + 12, y + h * .27 - 32, "tu nota", { tam: 10, color: TEN }) + linea(a, "rgba(127,127,127,.8)", 2.2);
-    s += txt(x + 12, y + h * .56 - 32, "una octava abajo (la mitad de rápida)", { tam: 10, color: col }) + linea(b, col, 2.2);
-    s += txt(x + 12, y + h * .85 - 30, "lo que sale", { tam: 10, color: T }) + linea(sum, T, 2.4);
+    s += txt(x + 12, y + h * .27 - 32, tr("tu nota"), { tam: 10, color: TEN }) + linea(a, "rgba(127,127,127,.8)", 2.2);
+    s += txt(x + 12, y + h * .56 - 32, tr("una octava abajo (la mitad de rápida)"), { tam: 10, color: col }) + linea(b, col, 2.2);
+    s += txt(x + 12, y + h * .85 - 30, tr("lo que sale"), { tam: 10, color: T }) + linea(sum, T, 2.4);
   } else {
     const f = n01(c, "Freq", "Peak", "Range"), q = n01(c, "Q", "Gain");
-    s += txt(x + 10, y + 24, "EL FILTRO QUE SE ABRE Y SE CIERRA", { tam: 10, color: TEN });
+    s += txt(x + 10, y + 24, tr("EL FILTRO QUE SE ABRE Y SE CIERRA"), { tam: 10, color: TEN });
     const pts = [];
     for (let i = 0; i <= 200; i++) { const t = i / 200; const pico = Math.exp(-(((t - f) / (.05 + .1 * (1 - q))) ** 2)) * (40 + 60 * q); const base = t < f ? 0 : -(t - f) * 260; pts.push([x + 12 + (w - 24) * t, y + h - 60 - Math.max(-140, base + pico) - 90]); }
     s += linea(pts, col, 2.6);
     s += `<path d="M${r1(x + 12 + (w - 24) * Math.max(.05, f - .25))} ${y + h - 30} L${r1(x + 12 + (w - 24) * Math.min(.95, f + .25))} ${y + h - 30}" style="stroke:${col};stroke-width:2;marker-end:url(#flecha)"/>`;
-    s += txt(x + w / 2, y + h - 12, "el pico barre de un lado a otro según cómo tocás", { tam: 10.5, color: TEN, anc: "middle" });
+    s += txt(x + w / 2, y + h - 12, tr("el pico barre de un lado a otro según cómo tocás"), { tam: 10.5, color: TEN, anc: "middle" });
   }
   return s;
 }
@@ -308,7 +309,7 @@ function graficoSynth(c, x, y, w, h) {
 function graficoGate(c, x, y, w, h) {
   const thr = c.v.Threshold ?? -48, dec = n01(c, "Decay");
   const db2y = (db) => y + 30 + (h - 60) * (-db / 96);
-  let s = caja(x, y + 6, w, h - 6) + txt(x + 10, y + 24, "CÓMO SE APAGA UNA NOTA · la puerta corta debajo del umbral", { tam: 10, color: TEN });
+  let s = caja(x, y + 6, w, h - 6) + txt(x + 10, y + 24, tr("CÓMO SE APAGA UNA NOTA · la puerta corta debajo del umbral"), { tam: 10, color: TEN });
   const pts = []; let corte = null;
   for (let i = 0; i <= 200; i++) {
     const t = i / 200, db = -6 - 90 * t ** .9;
@@ -317,15 +318,15 @@ function graficoGate(c, x, y, w, h) {
     pts.push([x + 12 + (w - 24) * t, db2y(Math.max(-96, dbF))]);
   }
   s += linea(pts, COLOR_BLOQUE.GATE, 2.6);
-  s += `<line x1="${x + 12}" y1="${r1(db2y(thr))}" x2="${x + w - 12}" y2="${r1(db2y(thr))}" style="stroke:#ff6b6b;stroke-dasharray:4 4"/>` + txt(x + w - 14, db2y(thr) - 6, `umbral ${thr.toFixed(0)} dB`, { tam: 10.5, color: "#ff6b6b", anc: "end", peso: 700 });
-  if (corte !== null) { const X = x + 12 + (w - 24) * corte / 200; s += `<line x1="${r1(X)}" y1="${y + 34}" x2="${r1(X)}" y2="${y + h - 30}" style="stroke:${TEN};stroke-dasharray:2 4"/>` + txt(X + 4, y + h - 34, "acá cierra", { tam: 10, color: TEN }); }
+  s += `<line x1="${x + 12}" y1="${r1(db2y(thr))}" x2="${x + w - 12}" y2="${r1(db2y(thr))}" style="stroke:#ff6b6b;stroke-dasharray:4 4"/>` + txt(x + w - 14, db2y(thr) - 6, tr("umbral {n} dB", { n: thr.toFixed(0) }), { tam: 10.5, color: "#ff6b6b", anc: "end", peso: 700 });
+  if (corte !== null) { const X = x + 12 + (w - 24) * corte / 200; s += `<line x1="${r1(X)}" y1="${y + 34}" x2="${r1(X)}" y2="${y + h - 30}" style="stroke:${TEN};stroke-dasharray:2 4"/>` + txt(X + 4, y + h - 34, tr("acá cierra"), { tam: 10, color: TEN }); }
   return s;
 }
 
 function graficoLooper(c, x, y, w, h) {
   const col = COLOR_BLOQUE["MOD/DLY"];
-  let s = caja(x, y + 6, w, h - 6) + txt(x + 10, y + 24, "LOOPER · hasta 30 segundos · se maneja con la pisada ON", { tam: 10, color: TEN });
-  const capas = [["vuelta base", 1], ["capa 2", .7], ["capa 3", .45]];
+  let s = caja(x, y + 6, w, h - 6) + txt(x + 10, y + 24, tr("LOOPER · hasta 30 segundos · se maneja con la pisada ON"), { tam: 10, color: TEN });
+  const capas = [[tr("vuelta base"), 1], [tr("capa {n}", { n: 2 }), .7], [tr("capa {n}", { n: 3 }), .45]];
   capas.forEach(([n, a], i) => {
     const Y = y + 50 + i * 54;
     s += `<rect x="${x + 14}" y="${Y}" width="${w - 28}" height="34" rx="6" style="fill:${col};opacity:${a * .6}"/>` + txt(x + 24, Y + 22, n, { tam: 11, peso: 700, color: "#fff" });
@@ -356,11 +357,11 @@ function gabinete(x, y, w, h, nombre, etiqueta = true) {
     s += `<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" style="fill:url(#cono);stroke:#2a2a2a;stroke-width:2.5;opacity:.85"/><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r * .3)}" style="fill:url(#capuchon)"/>`;
   }
   s += esquinas(x, y, w, h, Math.min(18, w / 8));
-  if (etiqueta) s += txt(x + w / 2, y + h + 16, `${esc(nombre)} · ${n} parlante${n > 1 ? "s" : ""} de ${pulg}"`, { tam: 10.5, anc: "middle", color: TEN });
+  if (etiqueta) s += txt(x + w / 2, y + h + 16, `${esc(nombre)} · ${tr(n > 1 ? "{n} parlantes de {pulg}\"" : "1 parlante de {pulg}\"", { n, pulg })}`, { tam: 10.5, anc: "middle", color: TEN });
   return s;
 }
 
-function curvaEQ(x, y, w, h, { bass = .5, mid = .5, treble = .5, lowcut = 20, highcut = 20000 } = {}, color = AC, titulo = "ECUALIZACIÓN RESULTANTE") {
+function curvaEQ(x, y, w, h, { bass = .5, mid = .5, treble = .5, lowcut = 20, highcut = 20000 } = {}, color = AC, titulo = tr("ECUALIZACIÓN RESULTANTE")) {
   const g = (v) => (v - .5) * 24, f0 = 30, f1 = 12000;
   const pts = [];
   for (let i = 0; i <= 120; i++) {
@@ -392,7 +393,7 @@ function datosAmp(c) {
     bass: n("Bass") ?? .5, mid, treble: n("Treble") ?? .5,
     drive: n("Drive") ?? n("Norm Drive") ?? n("Gain") ?? .5, master: n("Master") ?? .5, chvol: n("ChVol") ?? n("Ch Vol") ?? .5,
     lowcut: cabOn ? cab.valores.LowCut ?? 20 : 20, highcut: cabOn ? cab.valores.HighCut ?? 20000 : 20000,
-    cabNombre: cabOn ? (buscarModelo(cab.modelo)?.nombre || "") : "sin gabinete",
+    cabNombre: cabOn ? (buscarModelo(cab.modelo)?.nombre || "") : tr("sin gabinete"),
   };
 }
 
@@ -407,7 +408,7 @@ const ESTILO_AMP = {
   "amp-deep": { tolex: "#121212", panel: "#171717", acabado: "liso", tinta: "#dedede", perilla: "cromo", rejilla: "diamante", vivo: "#bdbdbd", insignia: "cromo" },
 };
 function cabezal(c, x, y, w, h) {
-  const e = ESTILO_AMP[c.m.id] || ESTILO_AMP.amp-grit;
+  const e = ESTILO_AMP[c.m.id] || ESTILO_AMP["amp-grit"];
   const ps = c.perillas, fs = c.funciones;
   let s = `<rect x="${x + 3}" y="${y + 6}" width="${w}" height="${h}" rx="14" style="fill:rgba(0,0,0,.55)"/>`;
   s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" style="fill:${e.tolex}" filter="url(#cuero)"/>`;
@@ -456,7 +457,7 @@ function ampClasico(c) {
   const d = datosAmp(c), col = COLOR_BLOQUE.AMP;
   let s = cabezal(c, 12, 40, W - 24, 262);
   s += explicacion(c, 12, 312, 470, 128);
-  s += curvaEQ(496, 312, W - 508, 102, d, col, `ECUALIZACIÓN · ${d.cabNombre.toUpperCase()}`);
+  s += curvaEQ(496, 312, W - 508, 102, d, col, tr("ECUALIZACIÓN · {cab}", { cab: d.cabNombre.toUpperCase() }));
   return s;
 }
 
@@ -464,11 +465,11 @@ function ampAnalisis(c) {
   const d = datosAmp(c), col = COLOR_BLOQUE.AMP;
   let s = curvaEQ(16, 40, 440, 190, d, col);
   const x = 476, y = 40, w = W - 492, h = 190, k = .8 + d.drive * 4 + d.master * 1.5;
-  s += caja(x, y, w, h) + txt(x + 8, y + 14, "SATURACIÓN (Drive + Master)", { tam: 9.5, color: TEN, esp: 1 });
+  s += caja(x, y, w, h) + txt(x + 8, y + 14, tr("SATURACIÓN (Drive + Master)"), { tam: 9.5, color: TEN, esp: 1 });
   s += linea([[x, y + h], [x + w, y]], "rgba(127,127,127,.35)", 1, 'stroke-dasharray="4 4"');
   const pts = []; for (let i = 0; i <= 100; i++) { const t = i / 100; pts.push([x + w * t, y + h - h * Math.tanh(k * t) / Math.tanh(k) * .92]); }
   s += linea(pts, col, 3);
-  s += txt(x + w - 8, y + h - 8, "cuánto le pegás →", { tam: 9.5, anc: "end", color: TEN });
+  s += txt(x + w - 8, y + h - 8, tr("cuánto le pegás →"), { tam: 9.5, anc: "end", color: TEN });
   const ps = c.perillas, n = Math.max(ps.length, 1);
   ps.forEach((p, i) => { s += perillaPantalla(16 + (W - 32) * (i + .5) / n, 268, 18, normal(p, c.v[p.id]), p.nombre.toUpperCase().slice(0, 9), formato(p, c.v[p.id]), col, `P${i + 1}`).replaceAll("fill:#fff", `fill:${T}`).replaceAll("rgba(255,255,255,.7)", TEN); });
   s += explicacion(c, 12, 330, W - 24, 110);
@@ -477,13 +478,13 @@ function ampAnalisis(c) {
 
 function ampCaracter(c) {
   const d = datosAmp(c), col = COLOR_BLOQUE.AMP;
-  const ejes = [["GRAVES", d.bass], ["MEDIOS", d.mid], ["BRILLO", d.treble], ["SATURACIÓN", d.drive * .7 + d.master * .3], ["VOLUMEN", d.chvol], ["CUERPO", (d.bass + d.master) / 2]];
+  const ejes = [[tr("GRAVES"), d.bass], [tr("MEDIOS"), d.mid], [tr("BRILLO"), d.treble], [tr("SATURACIÓN"), d.drive * .7 + d.master * .3], [tr("VOLUMEN"), d.chvol], [tr("CUERPO"), (d.bass + d.master) / 2]];
   const cx = 160, cy = 180, R = 100;
-  let s = txt(18, 52, "CÓMO SUENA ESTE AJUSTE", { tam: 10, color: TEN, esp: 1.2 });
+  let s = txt(18, 46, tr("CÓMO SUENA ESTE AJUSTE"), { tam: 10, color: TEN, esp: 1.2 });
   for (const nv of [.25, .5, .75, 1]) s += `<polygon points="${ejes.map((_, i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / 6; return `${r1(cx + R * nv * Math.cos(a))},${r1(cy + R * nv * Math.sin(a))}`; }).join(" ")}" style="fill:none;stroke:${LIN}"/>`;
   ejes.forEach(([n], i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / 6; s += txt(cx + (R + 22) * Math.cos(a), cy + (R + 22) * Math.sin(a) + 4, n, { tam: 10.5, peso: 800, anc: "middle" }); });
   s += `<polygon points="${ejes.map(([, v], i) => { const a = -Math.PI / 2 + 2 * Math.PI * i / 6; return `${r1(cx + R * v * Math.cos(a))},${r1(cy + R * v * Math.sin(a))}`; }).join(" ")}" style="fill:${col};fill-opacity:.28;stroke:${col};stroke-width:2.5"/>`;
-  const resumen = d.drive > .6 ? "Saturado y con garra." : d.bass > .62 ? "Gordo y con cuerpo, poca saturación." : d.treble > .6 ? "Brillante y definido." : "Equilibrado.";
+  const resumen = tr(d.drive > .6 ? "Saturado y con garra." : d.bass > .62 ? "Gordo y con cuerpo, poca saturación." : d.treble > .6 ? "Brillante y definido." : "Equilibrado.");
   s += txt(18, 322, resumen, { tam: 12, color: T });
   const ps = c.perillas;
   ps.forEach((p, i) => {
@@ -499,7 +500,7 @@ function ampCaracter(c) {
 function vistaCab(c) {
   const d = { bass: .5, mid: .5, treble: .5, lowcut: c.v.LowCut ?? 20, highcut: c.v.HighCut ?? 20000 };
   let s = gabinete(14, 42, 296, 376, c.m.nombre);
-  s += curvaEQ(332, 42, W - 346, 160, d, COLOR_BLOQUE.CAB, "CÓMO RECORTA EL GABINETE");
+  s += curvaEQ(332, 42, W - 346, 160, d, COLOR_BLOQUE.CAB, tr("CÓMO RECORTA EL GABINETE"));
   const ps = c.perillas;
   ps.forEach((p, i) => { s += perillaPantalla(390 + i * 140, 252, 20, normal(p, c.v[p.id]), p.nombre.toUpperCase(), formato(p, c.v[p.id]), COLOR_BLOQUE.CAB, `P${i + 1}`).replaceAll("fill:#fff", `fill:${T}`).replaceAll("rgba(255,255,255,.7)", TEN); });
   s += explicacion(c, 332, 326, W - 346, 114);
@@ -521,9 +522,9 @@ export function dibujar(c) {
     cuerpo += explicacion(c, gx, 310, gw, 130);
   }
   const apagado = !c.on ? `<rect x="0" y="30" width="${W}" height="416" style="fill:var(--fondo-pantalla);opacity:.72"/>
-      ${txt(W / 2, 230, "BLOQUE APAGADO", { tam: 22, peso: 800, anc: "middle", color: TEN, esp: 3 })}
-      ${txt(W / 2, 256, "doble clic en el hexágono (o Espacio) para prenderlo", { tam: 12, anc: "middle", color: TEN })}` : "";
-  const comparar = c.comparando ? `<rect x="${W / 2 - 120}" y="3" width="240" height="24" rx="12" style="fill:#ff6b6b"/>${txt(W / 2, 19, "ANTES · efecto apagado", { tam: 12, peso: 800, anc: "middle", color: "#111" })}` : "";
+      ${txt(W / 2, 230, tr("BLOQUE APAGADO"), { tam: 22, peso: 800, anc: "middle", color: TEN, esp: 3 })}
+      ${txt(W / 2, 256, tr("doble clic en el hexágono (o Espacio) para prenderlo"), { tam: 12, anc: "middle", color: TEN })}` : "";
+  const comparar = c.comparando ? `<rect x="${W / 2 - 120}" y="3" width="240" height="24" rx="12" style="fill:#ff6b6b"/>${txt(W / 2, 19, tr("ANTES · efecto apagado"), { tam: 12, peso: 800, anc: "middle", color: "#111" })}` : "";
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Helvetica Neue, Arial, sans-serif">
     <defs>
       <linearGradient id="sombraPedal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>

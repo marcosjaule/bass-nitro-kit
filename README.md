@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/img/logo.png" alt="Bass Nitro Kit" width="140"></p>
+
 # Bass Nitro Kit
 
 **A nitro kit for the POD Express Bass engine: USB MIDI control + AI, from the browser.**
@@ -99,7 +101,7 @@ commands over USB, from a computer (A) or from a custom floor or desktop control
 ## Screenshots
 
 **Bass Nitro Kit** simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
-screen, and the knobs only light up when the model uses them. (The interface is in Spanish.)
+screen, and the knobs only light up when the model uses them. The interface is available in English and Spanish (selector in the side panel).
 
 ![The controller with the GRIT amp](docs/img/controlador.png)
 
@@ -139,7 +141,7 @@ According to the manual, the pedal's USB port **is data only**: the POD does not
   model, read a parameter, session) and the code table for every block and model.
 - **[`web/`](web)**: the controller. It simulates a floor controller with a screen, knobs and buttons; with
   **CONECTAR POD** (connect POD) it sends the changes to the real pedal through Web MIDI.
-- **[`herramientas/`](herramientas)**: command-line tools for macOS: send and listen to SysEx (`midi.swift`), send a
+- **[`herramientas/`](herramientas)** (tools): command-line tools for macOS: send and listen to SysEx (`midi.swift`), send a
   parameter (`pod.py`) and decode MIDI Monitor captures (`leer_captura.py`).
 - **[`docs/how-to-capture.md`](docs/how-to-capture.md)**: step by step to map what's missing.
 - **[`docs/ai-prompt.md`](docs/ai-prompt.md)** and **[`docs/presets/`](docs/presets)**: the AI prompt and the song

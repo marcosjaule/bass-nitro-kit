@@ -3,13 +3,14 @@ import { BLOQUES, COLOR_BLOQUE, cargarCatalogo, modelosDe, modelo, valoresDeFabr
 import { PRESETS_INICIALES } from "./presets.js";
 import { dibujar } from "./pantallas.js";
 import * as pod from "./pod.js";
+import { t, setIdioma, getIdioma, traducirPagina, IDIOMAS } from "./i18n.js";
 
 const CLAVE = "pod-express-bass-midi-v1";   // se mantiene para no perder presets guardados
 const $ = (id) => document.getElementById(id);
 
 const estado = {
   indice: 0, presets: [], bloque: "AMP", pagina: 0, ultima: null, comparando: false,
-  opciones: { tema: "ambar", estiloAmp: "clasico", ayuda: true, coloresBloque: true },
+  opciones: { idioma: null, tema: "ambar", estiloAmp: "clasico", ayuda: true, coloresBloque: true },
 };
 
 // ---------------------------------------------------------------- estado y guardado
@@ -120,15 +121,15 @@ function leerPresets(texto) {
   const avisos = [];
   let d;
   try { d = JSON.parse(texto.trim().replace(/^```(?:json)?|```$/g, "")); }
-  catch (e) { throw new Error("No es un JSON válido: " + e.message); }
+  catch (e) { throw new Error(t("No es un JSON válido: {error}", { error: e.message })); }
   const lista = Array.isArray(d) ? d : Array.isArray(d.presets) ? d.presets : [d];
   const presets = lista.map((x, i) => {
-    const nombre = String(x.nombre ?? x.name ?? `Importado ${i + 1}`).slice(0, 40);
+    const nombre = String(x.nombre ?? x.name ?? t("Importado {n}", { n: i + 1 })).slice(0, 40);
     const entrada = x.bloques ?? x.blocks ?? {};
     const bloques = {};
     for (const [k, v] of Object.entries(entrada)) {
       const b = nombreBloque(k);
-      if (!b) { avisos.push(`${nombre}: bloque desconocido "${k}", se ignora.`); continue; }
+      if (!b) { avisos.push(t("{nombre}: bloque desconocido \"{k}\", se ignora.", { nombre, k })); continue; }
       bloques[b] = v;
     }
     const p = { nombre, tempo: Math.round(+(x.tempo ?? x.bpm) || 120), bloques: {} };
@@ -139,15 +140,15 @@ function leerPresets(texto) {
       if (v?.modelo ?? v?.model) {
         const buscado = sinAcentos(v.modelo ?? v.model);
         const hallado = posibles.find((q) => sinAcentos(q.id) === buscado || sinAcentos(q.nombre) === buscado || sinAcentos(q.id).endsWith(buscado));
-        if (hallado) m = hallado; else avisos.push(`${nombre}: modelo "${v.modelo ?? v.model}" no existe en ${b}, uso ${m.nombre}.`);
+        if (hallado) m = hallado; else avisos.push(t("{nombre}: modelo \"{m}\" no existe en {b}, uso {uso}.", { nombre, m: v.modelo ?? v.model, b, uso: m.nombre }));
       }
       const valores = valoresDeFabrica(m);
       for (const [pk, pv] of Object.entries(v?.valores ?? v?.values ?? {})) {
         const par = m.params.find((q) => sinAcentos(q.id) === sinAcentos(pk) || sinAcentos(q.nombre) === sinAcentos(pk));
-        if (!par || typeof pv !== "number") { avisos.push(`${nombre}: ${b} · "${pk}" no es una perilla de ${m.nombre}, se ignora.`); continue; }
+        if (!par || typeof pv !== "number") { avisos.push(t("{nombre}: {b} · \"{pk}\" no es una perilla de {m}, se ignora.", { nombre, b, pk, m: m.nombre })); continue; }
         valores[par.id] = Math.max(par.min, Math.min(par.max, pv));
       }
-      if (m.sinMapear && v?.on) avisos.push(`${nombre}: ${b} · ${m.nombre} todavía no está mapeado; se muestra pero no se manda a la POD.`);
+      if (m.sinMapear && v?.on) avisos.push(t("{nombre}: {b} · {m} todavía no está mapeado; se muestra pero no se manda a la POD.", { nombre, b, m: m.nombre }));
       p.bloques[b] = { on: !!(v?.on ?? (v ? true : false)), modelo: m.id, valores, memoria: {} };
     }
     return p;
@@ -161,7 +162,7 @@ function importar(texto) {
     estado.presets.push(...presets);
     estado.indice = estado.presets.length - presets.length; estado.pagina = 0; estado.ultima = null;
     mandarPreset(); dibujarTodo();
-    avisar(`✓ ${presets.length === 1 ? `"${presets[0].nombre}" importado` : `${presets.length} presets importados`}${pod.conectada() ? " y mandado a la POD" : ""}.` + (avisos.length ? "\n" + avisos.slice(0, 6).join("\n") : ""));
+    avisar(`✓ ${presets.length === 1 ? t("\"{nombre}\" importado", { nombre: presets[0].nombre }) : t("{n} presets importados", { n: presets.length })}${pod.conectada() ? t(" y mandado a la POD") : ""}.` + (avisos.length ? "\n" + avisos.slice(0, 6).join("\n") : ""));
     $("importar-texto").value = "";
   } catch (e) { avisar(e.message, true); }
 }
@@ -182,7 +183,7 @@ function dibujarPanal() {
     el.className = `hex${b === estado.bloque ? " elegido" : ""}${bl.on ? "" : " apagado"}`;
     el.style.left = POS_HEX[i][0] + "px"; el.style.top = POS_HEX[i][1] + "px";
     el.style.setProperty("--color", COLOR_BLOQUE[b]);
-    el.title = `${b} · ${bl.on ? "prendido" : "apagado"}`;
+    el.title = `${b} · ${t(bl.on ? "prendido" : "apagado")}`;
     el.innerHTML = `<span>${b === "MOD/DLY" ? "MOD/DLY" : b}</span>`;
     el.addEventListener("click", () => elegirBloque(b));
     el.addEventListener("dblclick", () => alternarBloque(b));
@@ -199,7 +200,7 @@ function dibujarModelos() {
     el.className = "modelo" + (!m ? " vacio" : m.id === bloqueActual().modelo ? " elegido" : "");
     el.style.setProperty("--color", COLOR_BLOQUE[estado.bloque]);
     el.textContent = m ? m.nombre : "—";
-    if (m) { el.title = m.sinMapear ? `${m.nombre} (todavía sin mapear)` : m.nombre; el.addEventListener("click", () => elegirModelo(m.id)); }
+    if (m) { el.title = m.sinMapear ? t("{m} (todavía sin mapear)", { m: m.nombre }) : m.nombre; el.addEventListener("click", () => elegirModelo(m.id)); }
     else el.disabled = true;
     cont.appendChild(el);
   }
@@ -240,7 +241,7 @@ function dibujarPerillas(ctx) {
         svg.addEventListener("pointermove", mover); svg.addEventListener("pointerup", soltar);
       });
       svg.addEventListener("dblclick", () => cambiarValor(p, modelo(bloqueActual().modelo).params.find((q) => q.id === p.id).def));
-      svg.title = "rueda o arrastrar · Shift = fino · doble clic = valor de fábrica";
+      svg.title = t("rueda o arrastrar · Shift = fino · doble clic = valor de fábrica");
     }
     cont.appendChild(el);
   }
@@ -259,16 +260,25 @@ function dibujarFunciones(ctx) {
 }
 
 // ---------------------------------------------------------------- dibujo general
+let podConectada = false;
+function marcarPod() {
+  const b = $("conectar-pod");
+  if (b.dataset.aviso && podConectada) return;   // está mostrando un "✓ POD: …"
+  b.textContent = t(podConectada ? "● POD CONECTADA" : "CONECTAR POD"); b.classList.toggle("conectada", podConectada);
+}
 function dibujarTodo() {
   document.documentElement.dataset.tema = estado.opciones.tema;
+  setIdioma(estado.opciones.idioma); traducirPagina(); marcarPod();
   const ctx = contexto();
   $("pantalla").innerHTML = dibujar(ctx);
   dibujarPanal(); dibujarModelos(); dibujarPerillas(ctx); dibujarFunciones(ctx);
   const pag = $("pagina");
-  pag.textContent = `PÁGINA ${ctx.pagina + 1}/${ctx.paginas}`; pag.disabled = ctx.paginas < 2;
+  pag.textContent = t("PÁGINA {a}/{b}", { a: ctx.pagina + 1, b: ctx.paginas }); pag.disabled = ctx.paginas < 2;
   const p = presetActual();
   $("json-preset").textContent = JSON.stringify(limpio(p), null, 1);
-  $("cuenta-presets").textContent = `${estado.presets.length} preset${estado.presets.length === 1 ? "" : "s"} guardado${estado.presets.length === 1 ? "" : "s"} en este navegador, sin límite (la pedalera tiene 21 lugares). Al elegir uno con la POD conectada, se le manda entero.`;
+  const np = estado.presets.length;
+  $("cuenta-presets").textContent = t(np === 1 ? "{n} preset guardado en este navegador, sin límite (la pedalera tiene 21 lugares). Al elegir uno con la POD conectada, se le manda entero."
+    : "{n} presets guardados en este navegador, sin límite (la pedalera tiene 21 lugares). Al elegir uno con la POD conectada, se le manda entero.", { n: np });
   guardar();
 }
 
@@ -291,17 +301,19 @@ async function iniciar() {
   if (q.get("amp")) estado.opciones.estiloAmp = q.get("amp");
   if (q.get("tema")) estado.opciones.tema = q.get("tema");
   if (q.get("pagina")) estado.pagina = (+q.get("pagina") || 1) - 1;
+  // Idioma: ?lang=en|es, si no el elegido antes, si no el del navegador
+  estado.opciones.idioma = setIdioma(IDIOMAS.includes(q.get("lang")) ? q.get("lang") : estado.opciones.idioma);
 
   $("preset-ant").addEventListener("click", () => cambiarPreset(-1));
   $("preset-sig").addEventListener("click", () => cambiarPreset(1));
   $("pagina").addEventListener("click", () => { estado.pagina = (estado.pagina + 1) % contexto().paginas; dibujarTodo(); });
   $("restablecer").addEventListener("click", () => { bloqueActual().valores = valoresDeFabrica(modeloActual()); estado.ultima = null; dibujarTodo(); });
   const bpod = $("conectar-pod");
-  const marcar = (ok) => { bpod.textContent = ok ? "● POD CONECTADA" : "CONECTAR POD"; bpod.classList.toggle("conectada", ok); };
+  const marcar = (ok) => { podConectada = ok; delete bpod.dataset.aviso; marcarPod(); };
   bpod.addEventListener("click", async () => {
     try {
       await pod.conectar(marcar, ({ bloque, id, valor }) => {
-        bpod.textContent = `✓ POD: ${bloque} ${id} = ${Math.round(valor * 100) / 100}`;
+        bpod.dataset.aviso = "1"; bpod.textContent = `✓ POD: ${bloque} ${id} = ${Math.round(valor * 100) / 100}`;
       });
     }
     catch (err) { marcar(false); alert(err.message); }
@@ -310,13 +322,13 @@ async function iniciar() {
   $("importar-archivo").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) importar(await f.text()); e.target.value = ""; });
   $("exportar").addEventListener("click", exportar);
   $("nuevo-preset").addEventListener("click", () => {
-    const copia = structuredClone(presetActual()); copia.nombre = (copia.nombre + " (copia)").slice(0, 40);
-    estado.presets.splice(estado.indice + 1, 0, copia); estado.indice++; dibujarTodo(); avisar(`✓ Nuevo preset "${copia.nombre}".`);
+    const copia = structuredClone(presetActual()); copia.nombre = `${t(copia.nombre)} ${t("(copia)")}`.slice(0, 40);
+    estado.presets.splice(estado.indice + 1, 0, copia); estado.indice++; dibujarTodo(); avisar(t("✓ Nuevo preset \"{nombre}\".", { nombre: copia.nombre }));
   });
   $("borrar-preset").addEventListener("click", () => {
-    if (estado.presets.length < 2) return avisar("Tiene que quedar al menos un preset.", true);
-    if (!confirm(`¿Borrar "${presetActual().nombre}"?`)) return;
-    estado.presets.splice(estado.indice, 1); estado.indice = Math.min(estado.indice, estado.presets.length - 1); dibujarTodo(); avisar("Preset borrado.");
+    if (estado.presets.length < 2) return avisar(t("Tiene que quedar al menos un preset."), true);
+    if (!confirm(t("¿Borrar \"{nombre}\"?", { nombre: t(presetActual().nombre) }))) return;
+    estado.presets.splice(estado.indice, 1); estado.indice = Math.min(estado.indice, estado.presets.length - 1); dibujarTodo(); avisar(t("Preset borrado."));
   });
 
   const cmp = $("comparar");
@@ -325,6 +337,8 @@ async function iniciar() {
   cmp.addEventListener("pointerup", fin); cmp.addEventListener("pointerleave", fin);
 
   const opc = estado.opciones;
+  $("idioma").value = getIdioma();
+  $("idioma").addEventListener("change", (e) => { opc.idioma = e.target.value; dibujarTodo(); });
   $("tema").value = opc.tema; $("estilo-amp").value = opc.estiloAmp; $("ayuda").checked = opc.ayuda; $("colores-bloque").checked = opc.coloresBloque;
   $("tema").addEventListener("change", (e) => { opc.tema = e.target.value; dibujarTodo(); });
   $("estilo-amp").addEventListener("change", (e) => { opc.estiloAmp = e.target.value; dibujarTodo(); });
@@ -349,5 +363,6 @@ async function iniciar() {
 }
 
 iniciar().catch((err) => {
-  document.body.innerHTML = `<pre style="padding:20px;color:#b00">No se pudo iniciar el simulador:\n${err.stack || err}\n\n¿Lo abriste con el servidor? (ver README)</pre>`;
+  const pre = Object.assign(document.createElement("pre"), { textContent: t("No se pudo iniciar el simulador:\n{error}\n\n¿Lo abriste con el servidor? (ver README)", { error: err.stack || err }) });
+  pre.style.cssText = "padding:20px;color:#b00"; document.body.replaceChildren(pre);
 });
