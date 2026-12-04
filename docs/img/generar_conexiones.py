@@ -1,219 +1,241 @@
 #!/usr/bin/env python3
-"""Genera el diagrama de conexiones en perspectiva isométrica (conexiones.svg / connections.svg).
+"""Genera el diagrama de conexiones (conexiones.svg / connections.svg), estilo dibujo de líneas.
 
-La POD Express Bass hace de "cerebro" (procesa el sonido) y se maneja por USB MIDI desde
-A) una computadora con el controlador web, o B) un controlador de piso físico (ESP32-S3 / Raspberry Pi).
+La pedalera procesa el sonido y Bajo Control la maneja por USB MIDI desde
+A) una computadora con el controlador web, o B) un controlador de piso o de escritorio propio.
+Los conectores del panel siguen el manual público de la POD Express (paneles trasero e izquierdo);
+el dibujo es propio.
 """
 import math
 from pathlib import Path
 
-C30, S30 = math.cos(math.radians(30)), math.sin(math.radians(30))
-OX, OY = 560, 300  # origen en la hoja
-
-
-def iso(x, y, z=0):
-    return (OX + (x - y) * C30, OY + (x + y) * S30 - z)
-
-
-def pts(*ps):
-    return " ".join(f"{a:.1f},{b:.1f}" for a, b in ps)
-
-
-def caja(x, y, z, w, d, h, arriba, izq, der, borde="#0b0b0b", extra=""):
-    """Prisma: cara de arriba, cara izquierda (frente y) y derecha (frente x)."""
-    p = lambda a, b, c: iso(a, b, c)
-    top = [p(x, y, z + h), p(x + w, y, z + h), p(x + w, y + d, z + h), p(x, y + d, z + h)]
-    left = [p(x, y + d, z), p(x + w, y + d, z), p(x + w, y + d, z + h), p(x, y + d, z + h)]
-    right = [p(x + w, y, z), p(x + w, y + d, z), p(x + w, y + d, z + h), p(x + w, y, z + h)]
-    return (f'<polygon points="{pts(*left)}" fill="{izq}" stroke="{borde}" stroke-width="1"/>'
-            f'<polygon points="{pts(*right)}" fill="{der}" stroke="{borde}" stroke-width="1"/>'
-            f'<polygon points="{pts(*top)}" fill="{arriba}" stroke="{borde}" stroke-width="1" {extra}/>')
-
-
-def elipse(x, y, z, r, fill, stroke="#000", sw=1):
-    cx, cy = iso(x, y, z)
-    return f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{r * 1.22:.1f}" ry="{r * 0.7:.1f}" fill="{fill}" stroke="{stroke}" stroke-width="{sw}"/>'
-
-
-def perilla(x, y, z, r=6, color="#1a1a1a"):
-    sx, sy = iso(x, y, z)
-    tx, ty = iso(x, y, z + 5)
-    return (elipse(x, y, z, r, color) +
-            f'<rect x="{sx - r * 1.22:.1f}" y="{ty:.1f}" width="{r * 2.44:.1f}" height="{sy - ty:.1f}" fill="{color}"/>' +
-            elipse(x, y, z + 5, r, "#3a3a3a", "#000") +
-            f'<line x1="{tx:.1f}" y1="{ty:.1f}" x2="{tx + r * .6:.1f}" y2="{ty - r * .35:.1f}" stroke="#F0D27A" stroke-width="1.6"/>')
-
-
-def pisada(x, y, z, r=7, aro=None):
-    s = ""
-    if aro:
-        s += elipse(x, y, z + 0.5, r + 3, "none", aro, 2.2)
-    return s + elipse(x, y, z, r, "#9a9a9a", "#333") + elipse(x, y, z + 2, r * .65, "#dcdcdc", "#555")
-
-
-def texto(x, y, s, tam=14, peso=600, color="#1a1a1a", anc="middle"):
-    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{tam}" font-weight="{peso}" fill="{color}" text-anchor="{anc}">{s}</text>'
-
-
-def cable(a, b, color, ancho=4, guiones=None, curva=60):
-    (x1, y1), (x2, y2) = a, b
-    d = f"M{x1:.1f} {y1:.1f} C{x1:.1f} {y1 + curva:.1f} {x2:.1f} {y2 + curva:.1f} {x2:.1f} {y2:.1f}"
-    dash = f' stroke-dasharray="{guiones}"' if guiones else ""
-    return (f'<path d="{d}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="{ancho + 3}" stroke-linecap="round"/>'
-            f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{ancho}" stroke-linecap="round"{dash}/>')
-
-
-def etiqueta(x, y, titulo, sub, color="#1a1a1a"):
-    return texto(x, y, titulo, 15, 800, color) + (texto(x, y + 18, sub, 12, 500, "#555") if sub else "")
-
+TINTA = "#1d1d1f"
+AUDIO, USB, PWR, EXP = "#d62828", "#1f9d55", "#f08a24", "#8e44ad"
+ORO = "#B8901E"
 
 TXT = {
     "es": dict(
-        titulo="Bajo Control · cómo se conecta", sub="La POD Express Bass es el cerebro: procesa el sonido. Se maneja por USB MIDI desde la computadora o desde un controlador de piso o de escritorio.",
-        pod="POD Express Bass", pod_sub="el sonido sale de acá",
-        bajo="Bajo", bajo_sub="entrada IN",
-        amp="Amplificador o auriculares", amp_sub="salida OUT / PHONES",
-        compu="A · Computadora", compu_sub="Chrome + controlador web (Web MIDI)",
+        titulo="Bajo Control · conexiones",
+        sub="La pedalera procesa el sonido. Bajo Control sólo le manda órdenes por USB MIDI.",
+        pod="POD Express Bass · panel trasero",
+        bajo="Bajo", amp="Amplificador de bajo, parlante activo o consola",
+        amp_sub="OUT L/MONO (o L + R en estéreo)",
+        phones="Auriculares", phones_sub="PHONES, costado izquierdo",
+        compu="A · Computadora", compu_sub="Bajo Control en Chrome (Web MIDI)",
         ctrl="B · Controlador de piso o escritorio", ctrl_sub="ESP32-S3 (USB host) o Raspberry Pi",
-        fuente="Fuente 9 V", fuente_ctrl="Fuente 5 V",
         o="o",
-        l_audio="Audio (cable de instrumento)", l_usb="USB-C · MIDI (órdenes SysEx)", l_pwr="Alimentación",
-        usb_a="USB-C", usb_b="USB-C · host",
-        nota="Con la opción B no hace falta computadora: el controlador hace de \"app\" y manda las mismas órdenes del protocolo.",
+        fuente="Fuente 9 V", fuente_sub="o 3 pilas AA",
+        exp="Pedal de expresión o pisadas", exp_sub="opcional · VOLUME | FS 3/4",
+        l_audio="Audio", l_usb="USB · MIDI", l_pwr="Alimentación", l_exp="Expresión / pisadas",
+        nota1="El USB de la pedalera es sólo de datos: no la alimenta. Conectala directo, sin hub USB.",
+        nota2="Con la opción B no hace falta computadora: el controlador manda las mismas órdenes del protocolo.",
+        nota3="Con la opción A el USB también es placa de sonido: la música de la compu sale por la pedalera.",
     ),
     "en": dict(
-        titulo="Bajo Control · how it connects", sub="The POD Express Bass is the brain: it processes the sound. It is driven over USB MIDI from a computer or from a floor or desktop controller.",
-        pod="POD Express Bass", pod_sub="the sound comes out here",
-        bajo="Bass", bajo_sub="IN jack",
-        amp="Amplifier or headphones", amp_sub="OUT / PHONES",
-        compu="A · Computer", compu_sub="Chrome + web controller (Web MIDI)",
+        titulo="Bajo Control · connections",
+        sub="The pedal processes the sound. Bajo Control only sends it commands over USB MIDI.",
+        pod="POD Express Bass · rear panel",
+        bajo="Bass", amp="Bass amp, powered speaker or mixer",
+        amp_sub="OUT L/MONO (or L + R for stereo)",
+        phones="Headphones", phones_sub="PHONES, left side",
+        compu="A · Computer", compu_sub="Bajo Control in Chrome (Web MIDI)",
         ctrl="B · Floor or desktop controller", ctrl_sub="ESP32-S3 (USB host) or Raspberry Pi",
-        fuente="9 V supply", fuente_ctrl="5 V supply",
         o="or",
-        l_audio="Audio (instrument cable)", l_usb="USB-C · MIDI (SysEx commands)", l_pwr="Power",
-        usb_a="USB-C", usb_b="USB-C · host",
-        nota="With option B no computer is needed: the controller acts as the \"app\" and sends the same protocol commands.",
+        fuente="9 V supply", fuente_sub="or 3 AA batteries",
+        exp="Expression pedal or footswitches", exp_sub="optional · VOLUME | FS 3/4",
+        l_audio="Audio", l_usb="USB · MIDI", l_pwr="Power", l_exp="Expression / footswitches",
+        nota1="The pedal's USB port is data only: it does not power it. Connect it directly, no USB hub.",
+        nota2="With option B no computer is needed: the controller sends the same protocol commands.",
+        nota3="With option A, USB is also an audio interface: music from the computer plays through the pedal.",
     ),
 }
 
-ORO, ORO2 = "#D4AF37", "#F0D27A"
-GRIS_AUDIO = "#5b6470"
-VERDE = "#2ea043"
+
+def T(x, y, s, tam=13, peso=500, color=TINTA, anc="middle"):
+    return f'<text x="{x}" y="{y}" font-size="{tam}" font-weight="{peso}" fill="{color}" text-anchor="{anc}">{s}</text>'
 
 
-def g(sx, sy, contenido):
-    return f'<g transform="translate({sx},{sy})">{contenido}</g>'
+def linea(pts, color, ancho=3, guiones=None):
+    d = " ".join(f"{x},{y}" for x, y in pts)
+    g = f' stroke-dasharray="{guiones}"' if guiones else ""
+    return f'<polyline points="{d}" fill="none" stroke="{color}" stroke-width="{ancho}" stroke-linejoin="round" stroke-linecap="round"{g}/>'
 
 
-def loc(sx, sy, x, y, z=0):
-    """Punto local (iso con origen en 0,0) llevado a la hoja."""
-    a, b = iso(x, y, z)
-    return (sx + a - OX, sy + b - OY)
+def flecha(x, y, color, dirc="up"):
+    p = {"up": f"{x},{y} {x-6},{y+10} {x+6},{y+10}", "down": f"{x},{y} {x-6},{y-10} {x+6},{y-10}",
+         "right": f"{x},{y} {x-10},{y-6} {x-10},{y+6}", "left": f"{x},{y} {x+10},{y-6} {x+10},{y+6}"}[dirc]
+    return f'<polygon points="{p}" fill="{color}"/>'
 
 
-def ficha(x, y, color="#3a3a3a"):
-    return f'<rect x="{x - 18:.1f}" y="{y - 12:.1f}" width="36" height="24" rx="4" fill="{color}" stroke="#111"/>'
+def hexa(cx, cy, r):
+    return " ".join(f"{cx + r*math.cos(math.radians(60*i+30)):.1f},{cy + r*math.sin(math.radians(60*i+30)):.1f}" for i in range(6))
+
+
+def jack(x, y, r=13):
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff" stroke="{TINTA}" stroke-width="2.2"/>'
+            f'<circle cx="{x}" cy="{y}" r="{r*.45:.1f}" fill="{TINTA}"/>')
+
+
+def pedalera(t):
+    s = []
+    x0, y0, w, h = 380, 470, 440, 130
+    for cx, ancho in [(450, 46), (600, 58), (750, 46)]:
+        s.append(f'<rect x="{cx-ancho/2}" y="{y0-34}" width="{ancho}" height="40" rx="7" fill="#fff" stroke="{TINTA}" stroke-width="2"/>')
+        for k in range(1, 5):
+            xx = cx - ancho / 2 + k * ancho / 5
+            s.append(f'<line x1="{xx}" y1="{y0-30}" x2="{xx}" y2="{y0+2}" stroke="{TINTA}" stroke-width="1"/>')
+    s.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="14" fill="#fff" stroke="{TINTA}" stroke-width="2.5"/>')
+    s.append(f'<line x1="{x0+8}" y1="{y0+18}" x2="{x0+w-8}" y2="{y0+18}" stroke="{TINTA}" stroke-width="1"/>')
+    for fx in (x0 + 30, x0 + w - 30):
+        s.append(f'<rect x="{fx-16}" y="{y0+h}" width="32" height="8" rx="3" fill="{TINTA}"/>')
+    jy = 555
+    s.append(T(440, 515, "IN", 12, 700))
+    s.append(T(555, 506, "OUT", 12, 700))
+    s.append(f'<line x1="505" y1="513" x2="605" y2="513" stroke="{TINTA}" stroke-width="1.2"/>')
+    s.append(T(520, 530, "L/MONO", 9, 600)); s.append(T(590, 530, "RIGHT", 9, 600))
+    s.append(T(665, 515, "VOLUME", 11, 700)); s.append(T(665, 530, "FS 3/4", 9, 600))
+    for x in (440, 520, 590, 665):
+        s.append(jack(x, jy))
+    s.append(f'<rect x="752" y="500" width="34" height="11" rx="5.5" fill="#fff" stroke="{TINTA}" stroke-width="2"/>')
+    s.append(T(769, 494, "USB", 9, 700))
+    s.append(T(769, 532, "DC IN", 9, 700))
+    s.append(f'<rect x="755" y="538" width="28" height="30" rx="3" fill="#fff" stroke="{TINTA}" stroke-width="2"/>')
+    s.append(f'<circle cx="769" cy="553" r="6" fill="{TINTA}"/>')
+    s.append(T(515, 634, t["pod"], 14, 800))
+    return "".join(s)
+
+
+def bajo():
+    cuerdas = "".join(f'<line x1="{x}" y1="184" x2="{x}" y2="598"/>' for x in (136, 139.5, 142.5, 146))
+    clavijas = "".join(f'<circle cx="{x}" cy="{y}" r="3"/>' for x, y in [(124, 158), (124, 172), (154, 158), (154, 172)])
+    perillas = "".join(f'<circle cx="{x}" cy="{y}" r="5"/>' for x, y in [(176, 560), (178, 582), (170, 602)])
+    return f'''<g fill="#fff" stroke="{TINTA}" stroke-width="2.2" stroke-linejoin="round">
+  <rect x="128" y="150" width="22" height="34" rx="4"/>
+  <rect x="133" y="182" width="12" height="250"/>
+  <path d="M120 430 C 95 425 90 470 104 500 C 80 520 78 600 120 618 C 140 626 160 624 172 612 C 196 588 192 525 170 505 C 184 478 182 440 164 432 C 158 448 152 452 139 452 C 128 452 124 446 120 430 Z"/>
+  <rect x="124" y="500" width="30" height="12" rx="2"/>
+  <rect x="124" y="540" width="30" height="12" rx="2"/>
+  <rect x="134" y="580" width="12" height="18" rx="2"/>
+</g>
+<g stroke="{TINTA}" stroke-width="1">{cuerdas}</g>
+<g fill="{TINTA}">{clavijas}</g>
+<g fill="#fff" stroke="{TINTA}" stroke-width="1.8">{perillas}</g>'''
+
+
+def amplificador():
+    x, y, w, h = 300, 140, 200, 160
+    s = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="{TINTA}" stroke-width="2.5"/>',
+         f'<rect x="{x+12}" y="{y+12}" width="{w-24}" height="26" rx="3" fill="#fff" stroke="{TINTA}" stroke-width="1.5"/>',
+         f'<rect x="{x+12}" y="{y+46}" width="{w-24}" height="{h-58}" rx="4" fill="url(#rejilla)" stroke="{TINTA}" stroke-width="1.5"/>',
+         f'<circle cx="{x+w/2}" cy="{y+46+(h-58)/2}" r="38" fill="#fff" stroke="{TINTA}" stroke-width="1.2" stroke-dasharray="3 3"/>',
+         f'<rect x="{x+70}" y="{y-12}" width="60" height="12" rx="6" fill="#fff" stroke="{TINTA}" stroke-width="2"/>']
+    for k in range(6):
+        s.append(f'<circle cx="{x+30+k*28}" cy="{y+25}" r="6" fill="#fff" stroke="{TINTA}" stroke-width="1.5"/>')
+    return "".join(s)
+
+
+def auriculares():
+    return f'''<path d="M220 395 C 220 330 300 330 300 395" fill="none" stroke="{TINTA}" stroke-width="3" stroke-linecap="round"/>
+<g fill="#fff" stroke="{TINTA}" stroke-width="2.2"><rect x="208" y="388" width="22" height="40" rx="9"/><rect x="290" y="388" width="22" height="40" rx="9"/></g>'''
+
+
+def computadora():
+    x, y = 860, 120
+    s = [f'<rect x="{x}" y="{y}" width="230" height="145" rx="8" fill="#fff" stroke="{TINTA}" stroke-width="2.5"/>',
+         f'<rect x="{x+10}" y="{y+10}" width="210" height="125" rx="3" fill="#1f2125"/>',
+         f'<path d="M{x-25} {y+150} L{x+255} {y+150} L{x+240} {y+168} L{x-10} {y+168} Z" fill="#fff" stroke="{TINTA}" stroke-width="2.5" stroke-linejoin="round"/>',
+         T(x + 22, y + 30, "BAJO CONTROL", 9, 800, "#E0A82E", "start")]
+    for k, c in enumerate(["#f2d21c", "#f2d21c", "#ff3b3b", "#ff4fa3"]):
+        s.append(f'<polygon points="{hexa(x+30+(k%2)*20+(k//2)*10, y+52+(k//2)*17, 9)}" fill="{c}"/>')
+    s.append(f'<rect x="{x+85}" y="{y+40}" width="122" height="52" rx="3" fill="#0b0c0e" stroke="#444"/>')
+    s.append(f'<path d="M{x+90} {y+80} C {x+120} {y+80} {x+130} {y+55} {x+150} {y+62} S {x+190} {y+70} {x+202} {y+66}" fill="none" stroke="#ff3b3b" stroke-width="2"/>')
+    for k in range(6):
+        s.append(f'<circle cx="{x+30+k*33}" cy="{y+113}" r="9" fill="#111" stroke="#E0A82E" stroke-width="2"/>')
+    return "".join(s)
+
+
+def controlador():
+    x, y, w, h = 880, 400, 290, 150
+    s = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="{TINTA}" stroke-width="2.5"/>',
+         f'<rect x="{x+16}" y="{y+16}" width="120" height="58" rx="4" fill="#1f2125"/>',
+         T(x + 26, y + 34, "BAJO CONTROL", 8, 800, "#E0A82E", "start"),
+         f'<path d="M{x+24} {y+62} C {x+50} {y+62} {x+60} {y+44} {x+80} {y+50} S {x+115} {y+56} {x+128} {y+52}" fill="none" stroke="#ff3b3b" stroke-width="2"/>']
+    for k in range(4):
+        cx, cy = x + 175 + (k % 2) * 50, y + 30 + (k // 2) * 36
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="15" fill="none" stroke="#E0A82E" stroke-width="2" stroke-dasharray="2 3"/>')
+        s.append(f'<circle cx="{cx}" cy="{cy}" r="10" fill="#fff" stroke="{TINTA}" stroke-width="2"/>')
+        s.append(f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy-9}" stroke="{TINTA}" stroke-width="2"/>')
+    for k in range(5):
+        cx = x + 34 + k * 55
+        aro = ["#1f9d55", None, None, None, "#E0A82E"][k]
+        if aro:
+            s.append(f'<circle cx="{cx}" cy="{y+118}" r="18" fill="none" stroke="{aro}" stroke-width="3"/>')
+        s.append(f'<circle cx="{cx}" cy="{y+118}" r="13" fill="#fff" stroke="{TINTA}" stroke-width="2.2"/>')
+        s.append(f'<circle cx="{cx}" cy="{y+118}" r="6" fill="#fff" stroke="{TINTA}" stroke-width="1.5"/>')
+    s.append(f'<rect x="{x+w-6}" y="{y+40}" width="14" height="60" rx="2" fill="#2e8b57" stroke="{TINTA}" stroke-width="1.5"/>')
+    return "".join(s)
+
+
+def fuente(x, y):
+    return (f'<rect x="{x-24}" y="{y-18}" width="48" height="36" rx="5" fill="#fff" stroke="{TINTA}" stroke-width="2.2"/>'
+            f'<line x1="{x-10}" y1="{y-18}" x2="{x-10}" y2="{y-28}" stroke="{TINTA}" stroke-width="2.5"/>'
+            f'<line x1="{x+10}" y1="{y-18}" x2="{x+10}" y2="{y-28}" stroke="{TINTA}" stroke-width="2.5"/>')
+
+
+def expresion(x, y):
+    return (f'<path d="M{x} {y+70} L{x+60} {y+70} L{x+56} {y} L{x+4} {y} Z" fill="#fff" stroke="{TINTA}" stroke-width="2.2" stroke-linejoin="round"/>'
+            f'<rect x="{x+12}" y="{y+8}" width="36" height="52" rx="3" fill="url(#rejilla2)" stroke="{TINTA}" stroke-width="1.2"/>'
+            f'<rect x="{x+80}" y="{y+30}" width="44" height="40" rx="5" fill="#fff" stroke="{TINTA}" stroke-width="2.2"/>'
+            f'<rect x="{x+88}" y="{y+40}" width="28" height="12" rx="2" fill="#fff" stroke="{TINTA}" stroke-width="1.5"/>')
 
 
 def generar(idioma):
     t = TXT[idioma]
-    s, cables = [], []
-    L = lambda sx, sy, body: g(sx - OX, sy - OY, body)
+    s = []
+    # cables (por detrás de los equipos)
+    s.append(linea([(150, 618), (150, 690), (440, 690), (440, 572)], AUDIO)); s.append(flecha(440, 570, AUDIO, "up"))
+    s.append(linea([(520, 542), (520, 410), (440, 410), (440, 304)], AUDIO)); s.append(flecha(440, 302, AUDIO, "up"))
+    s.append(linea([(590, 542), (590, 380), (470, 380), (470, 304)], AUDIO, 3, "7 6")); s.append(flecha(470, 302, AUDIO, "up"))
+    s.append(linea([(380, 520), (330, 520), (330, 450), (301, 450), (301, 432)], AUDIO)); s.append(flecha(301, 430, AUDIO, "up"))
+    s.append(linea([(769, 500), (769, 330), (960, 330), (960, 292)], USB, 3.5)); s.append(flecha(960, 290, USB, "up"))
+    s.append(linea([(786, 505), (830, 505), (830, 470), (876, 470)], USB, 3.5)); s.append(flecha(878, 470, USB, "right"))
+    s.append(linea([(769, 568), (769, 700), (900, 700), (900, 660)], PWR, 3, "2 6"))
+    s.append(linea([(665, 570), (665, 640)], EXP)); s.append(flecha(665, 568, EXP, "up"))
 
-    # ---------- POD (centro)
-    PX, PY = 560, 400
-    pod = caja(-75, -45, 0, 150, 90, 20, "#2a2c30", "#17181b", "#202226")
-    for k, xx in enumerate([-45, -15, 15, 45]):
-        pod += perilla(xx, -22, 20)
-    for xx in [-45, -15, 15]:
-        pod += perilla(xx, 4, 20, 5)
-    pod += pisada(35, 28, 20, 8, ORO)
-    s.append(L(PX, PY, pod))
-    s.append(etiqueta(PX - 30, PY + 105, t["pod"], t["pod_sub"]))
-    p_in = loc(PX, PY, -75, 25, 10)
-    p_out = loc(PX, PY, -75, -25, 10)
-    p_usb = loc(PX, PY, 75, -20, 10)
-    p_pwr = loc(PX, PY, 40, 45, 6)
+    # equipos y etiquetas
+    s.append(bajo()); s.append(T(150, 730, t["bajo"], 14, 800))
+    s.append(amplificador()); s.append(T(400, 108, t["amp"], 14, 800)); s.append(T(400, 124, t["amp_sub"], 11, 500, "#555"))
+    s.append(auriculares()); s.append(T(260, 318, t["phones"], 13, 800)); s.append(T(260, 333, t["phones_sub"], 10.5, 500, "#555"))
+    s.append(pedalera(t))
+    s.append(computadora()); s.append(T(975, 310, t["compu"], 14, 800, TINTA, "start")); s.append(T(975, 327, t["compu_sub"], 11, 500, "#555", "start"))
+    s.append(controlador()); s.append(T(1025, 580, t["ctrl"], 14, 800)); s.append(T(1025, 597, t["ctrl_sub"], 11, 500, "#555"))
+    s.append(f'<circle cx="1120" cy="368" r="18" fill="#fff" stroke="{ORO}" stroke-width="2"/>'); s.append(T(1120, 374, t["o"], 15, 800, ORO))
+    s.append(fuente(900, 680)); s.append(T(935, 680, t["fuente"], 12, 700, TINTA, "start")); s.append(T(935, 695, t["fuente_sub"], 10.5, 500, "#555", "start"))
+    s.append(expresion(600, 640)); s.append(T(600, 728, t["exp"], 12, 700, TINTA, "start")); s.append(T(600, 742, t["exp_sub"], 10.5, 500, "#555", "start"))
 
-    # ---------- Bajo (izquierda abajo)
-    BX, BY = 150, 520
-    s.append(f'<rect x="{BX - 26}" y="{BY - 15}" width="52" height="30" rx="7" fill="#6b4a2b" stroke="#2b1d10"/>')
-    s.append(f'<rect x="{BX + 26}" y="{BY - 4}" width="16" height="8" fill="#aaa"/>')
-    s.append(etiqueta(BX, BY + 40, t["bajo"], t["bajo_sub"]))
-    cables.append(cable((BX + 42, BY), p_in, GRIS_AUDIO, 4, curva=50))
-
-    # ---------- Amplificador (izquierda arriba)
-    AX, AY = 190, 300
-    amp = caja(-35, -30, 0, 70, 60, 80, "#26282c", "#141518", "#1c1d20")
-    amp += f'<polygon points="{pts(iso(-31, 30, 72), iso(31, 30, 72), iso(31, 30, 8), iso(-31, 30, 8))}" fill="url(#rejilla)" stroke="#000"/>'
-    s.append(L(AX, AY, amp))
-    s.append(etiqueta(AX, AY + 75, t["amp"], t["amp_sub"]))
-    cables.append(cable(p_out, loc(AX, AY, 35, -5, 30), GRIS_AUDIO, 4, curva=40))
-
-    # ---------- Fuente de la POD
-    FX, FY = 640, 560
-    s.append(ficha(FX, FY)); s.append(texto(FX, FY + 30, t["fuente"], 11, 600, "#555"))
-    cables.append(cable(p_pwr, (FX, FY - 12), "#888", 2.5, "6 5", curva=30))
-
-    # ---------- A: computadora (derecha arriba)
-    CX, CY = 960, 260
-    comp = caja(-75, -50, 0, 150, 100, 8, "#c9ccd1", "#9ea3a9", "#b3b7bd")
-    comp += f'<polygon points="{pts(iso(-75, -50, 8), iso(75, -50, 8), iso(75, -50, 105), iso(-75, -50, 105))}" fill="#1b1d21" stroke="#0b0b0b"/>'
-    comp += f'<polygon points="{pts(iso(-67, -50, 15), iso(67, -50, 15), iso(67, -50, 97), iso(-67, -50, 97))}" fill="#2a2d33"/>'
-    for k, col in enumerate(["#f2d21c", "#f2d21c", "#ff3b3b", "#ff4fa3"]):
-        a, b = iso(-55 + k * 14, -50, 80)
-        comp += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="5" fill="{col}"/>'
-    for k in range(5):
-        a, b = iso(-50 + k * 24, -50, 38)
-        comp += f'<circle cx="{a:.1f}" cy="{b:.1f}" r="6" fill="#111" stroke="{ORO}" stroke-width="1.5"/>'
-    s.append(L(CX, CY, comp))
-    s.append(etiqueta(CX, CY + 90, t["compu"], t["compu_sub"]))
-    cables.append(cable(p_usb, loc(CX, CY, -75, 20, 4), ORO, 4, curva=-40))
-    s.append(texto(770, 270, t["usb_a"], 12, 700, "#8A6D14"))
-
-    # ---------- B: controlador de piso (derecha abajo)
-    KX, KY = 930, 560
-    ctl = caja(-130, -55, 0, 260, 110, 24, "#2a2c30", "#17181b", "#202226")
-    ctl += f'<polygon points="{pts(iso(-100, -45, 24.5), iso(10, -45, 24.5), iso(10, -8, 24.5), iso(-100, -8, 24.5))}" fill="#0b0d10" stroke="{ORO}" stroke-width="1"/>'
-    for k in range(4):
-        ctl += perilla(45 + (k % 2) * 34, -38 + (k // 2) * 28, 24, 6)
-    for k in range(5):
-        ctl += pisada(-105 + k * 52, 32, 24, 8, [VERDE, None, None, None, ORO][k])
-    ctl += f'<polygon points="{pts(iso(130, -30, 5), iso(130, 20, 5), iso(130, 20, 18), iso(130, -30, 18))}" fill="#1f6f43" stroke="#0b3d23"/>'
-    s.append(L(KX, KY, ctl))
-    s.append(etiqueta(KX - 20, KY + 120, t["ctrl"], t["ctrl_sub"]))
-    cables.append(cable(p_usb, loc(KX, KY, -130, -40, 12), ORO, 4, curva=70))
-    s.append(texto(690, 470, t["usb_b"], 12, 700, "#8A6D14"))
-    FX2, FY2 = 1130, 660
-    s.append(ficha(FX2, FY2)); s.append(texto(FX2, FY2 + 30, t["fuente_ctrl"], 11, 600, "#555"))
-    cables.append(cable(loc(KX, KY, 130, 30, 8), (FX2, FY2 - 12), "#888", 2.5, "6 5", curva=20))
-
-    # "o" entre las dos opciones
-    s.append(f'<circle cx="1000" cy="420" r="20" fill="#fff" stroke="{ORO}" stroke-width="2"/>')
-    s.append(texto(1000, 426, t["o"], 17, 800, "#8A6D14"))
-
-    cab = (texto(40, 50, t["titulo"], 26, 800, "#111", "start") +
-           texto(40, 76, t["sub"], 14, 500, "#555", "start"))
     ley = []
-    ly = 750
-    for k, (col, lab, dash) in enumerate([(GRIS_AUDIO, t["l_audio"], None), (ORO, t["l_usb"], None), ("#888", t["l_pwr"], "6 5")]):
-        x = 40 + k * 300
+    for k, (col, lab, dash) in enumerate([(AUDIO, t["l_audio"], None), (USB, t["l_usb"], None), (PWR, t["l_pwr"], "2 6"), (EXP, t["l_exp"], None)]):
+        x = 40 + k * 150
         d = f' stroke-dasharray="{dash}"' if dash else ""
-        ley.append(f'<line x1="{x}" y1="{ly}" x2="{x + 40}" y2="{ly}" stroke="{col}" stroke-width="4" stroke-linecap="round"{d}/>')
-        ley.append(texto(x + 50, ly + 5, lab, 13, 600, "#333", "start"))
-    nota = texto(40, 784, t["nota"], 13, 500, "#555", "start")
+        ley.append(f'<line x1="{x}" y1="40" x2="{x+30}" y2="40" stroke="{col}" stroke-width="3.5" stroke-linecap="round"{d}/>')
+        ley.append(T(x + 38, 44, lab, 12, 600, "#333", "start"))
+    leyenda = f'<g transform="translate(470,10)">{"".join(ley)}</g>'
+    notas = (f'<line x1="40" y1="762" x2="1160" y2="762" stroke="#ddd"/>' +
+             T(40, 786, "• " + t["nota1"], 12.5, 500, "#444", "start") +
+             T(40, 806, "• " + t["nota2"], 12.5, 500, "#444", "start") +
+             T(40, 826, "• " + t["nota3"], 12.5, 500, "#444", "start"))
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 810" width="1200" height="810" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" width="1200" height="850" font-family="Roboto, Helvetica Neue, Helvetica, Arial, sans-serif">
   <defs>
-    <pattern id="rejilla" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#141414"/><circle cx="2.5" cy="2.5" r="1" fill="#2e2e2e"/></pattern>
+    <pattern id="rejilla" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><path d="M0 6 L6 0" stroke="#bbb" stroke-width="1"/></pattern>
+    <pattern id="rejilla2" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><line x1="0" y1="2.5" x2="5" y2="2.5" stroke="#bbb"/></pattern>
   </defs>
-  <rect width="1200" height="810" fill="#f4f3f0"/>
-  {cab}
-  {"".join(cables)}
+  <rect width="1200" height="850" fill="#ffffff"/>
+  {T(40, 52, t["titulo"], 28, 800, TINTA, "start")}
+  {T(40, 78, t["sub"], 14, 500, "#555", "start")}
+  {leyenda}
   {"".join(s)}
-  <line x1="40" y1="722" x2="1160" y2="722" stroke="#ddd"/>
-  {"".join(ley)}
-  {nota}
+  {notas}
 </svg>
 '''
 

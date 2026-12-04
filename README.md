@@ -71,8 +71,8 @@ Como todo pasa por **USB MIDI** con mensajes SysEx documentados, se puede armar 
 - **Raspberry Pi** con una pantalla de 4,3": corre este mismo controlador web en Chromium a pantalla completa, con
   Web MIDI, y lee perillas y botones por GPIO. Era el plan inicial.
 
-Ojo con la alimentación: en USB el host entrega los 5 V. La POD tiene su propia fuente, pero conviene que la placa
-pueda alimentar el bus.
+Según el manual, el USB de la pedalera **es sólo de datos**: la POD no toma corriente por USB (va con su fuente de
+9 V o con pilas) y no funciona a través de un hub USB, así que la placa se conecta directo.
 
 ## Qué hay
 

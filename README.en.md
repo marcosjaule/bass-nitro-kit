@@ -73,8 +73,8 @@ Since everything goes over **USB MIDI** with documented SysEx messages, it can b
 - **Raspberry Pi** with a 4.3" screen: runs this same web controller in Chromium full screen, with Web MIDI, and reads
   knobs and buttons through GPIO. That was the initial plan.
 
-Mind the power: on USB the host supplies the 5 V. The POD has its own power supply, but the board should be able to
-power the bus.
+According to the manual, the pedal's USB port **is data only**: the POD does not draw power over USB (it runs on its
+9 V supply or batteries) and doesn't work through a USB hub, so the board connects directly.
 
 ## What's inside
 
