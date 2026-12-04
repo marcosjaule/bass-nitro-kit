@@ -32,7 +32,7 @@ POD Express Bass lo pueda completar siguiendo el mismo método ([cómo mapear](d
 ## Cómo se conecta
 
 La POD sigue siendo el cerebro: el bajo entra en ella y el sonido sale de ella. **Bajo Control** sólo le manda
-órdenes por USB, desde la computadora (A) o desde un controlador de piso propio (B).
+órdenes por USB, desde la computadora (A) o desde un controlador de piso o de escritorio propio (B).
 
 ![Diagrama de conexiones: bajo, POD Express Bass, amplificador, computadora o controlador de piso](docs/img/conexiones.svg)
 
@@ -48,10 +48,18 @@ propia pantalla, y las perillas sólo se prenden si el modelo las usa.
 | ![Amp VINTAGE](docs/img/amp-vintage.png) | ![Amp ROUND](docs/img/amp-round.png) |
 | ![Compresor OPTICAL](docs/img/comp-optical.png) | ![Synth OCTAVE](docs/img/synth-octave.png) |
 
-## Hacia un controlador físico
+## La idea: un controlador de piso o de escritorio
 
-La idea original era un **controlador de piso propio** para la POD: pantalla, perillas con aro de LEDs, botones
-por bloque y pisadas, enchufado por USB a la pedalera. El controlador web es el prototipo de esa interfaz.
+La POD Express Bass tiene mucho adentro (siete amps, compresores, synths, efectos), pero en la pedalera se maneja
+con pocas perillas y pisadas. La idea de **Bajo Control** es **aprovechar ese poder con más controles a mano**: un
+controlador **de piso o de escritorio**, con una perilla por parámetro, botones por bloque y por modelo, y una
+pantalla.
+
+Y además **aprender mientras tocás**: cada amp y cada pedal se ve como el equipo que imita, con una explicación
+corta de qué hace y de cada perilla, y gráficos que muestran lo que pasa con el sonido (la curva de ecualización del
+amp, la curva del compresor, cuánto aprieta en cada nota).
+
+El controlador web es el prototipo de esa interfaz. Para pasarlo a un equipo físico:
 
 Como todo pasa por **USB MIDI** con mensajes SysEx documentados, se puede armar con hardware chico y barato:
 

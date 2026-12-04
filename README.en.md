@@ -35,7 +35,7 @@ POD Express Bass can complete it using the same method ([how to map](docs/en/how
 ## How it connects
 
 The POD is still the brain: the bass goes into it and the sound comes out of it. **Bajo Control** only sends it
-commands over USB, from a computer (A) or from a custom floor controller (B).
+commands over USB, from a computer (A) or from a custom floor or desktop controller (B).
 
 ![Connection diagram: bass, POD Express Bass, amplifier, computer or floor controller](docs/img/connections.svg)
 
@@ -51,10 +51,17 @@ screen, and the knobs only light up when the model uses them. (The interface is 
 | ![VINTAGE amp](docs/img/amp-vintage.png) | ![ROUND amp](docs/img/amp-round.png) |
 | ![OPTICAL compressor](docs/img/comp-optical.png) | ![OCTAVE synth](docs/img/synth-octave.png) |
 
-## Towards a hardware controller
+## The idea: a floor or desktop controller
 
-The original idea was a **custom floor controller** for the POD: a screen, knobs with LED rings, block buttons and
-footswitches, plugged into the pedal over USB. The web controller is the prototype of that interface.
+The POD Express Bass packs a lot inside (seven amps, compressors, synths, effects), but on the unit itself you only
+get a few knobs and footswitches. The idea behind **Bajo Control** is to **tap into that power with more controls at
+hand**: a **floor or desktop** controller with one knob per parameter, buttons per block and per model, and a screen.
+
+And to **learn while you play**: each amp and pedal looks like the gear it emulates, with a short explanation of what
+it does and of every knob, plus graphs that show what happens to the sound (the amp's EQ curve, the compressor's
+curve, how hard it squeezes each note).
+
+The web controller is the prototype of that interface. To turn it into real hardware:
 
 Since everything goes over **USB MIDI** with documented SysEx messages, it can be built with small, cheap hardware:
 

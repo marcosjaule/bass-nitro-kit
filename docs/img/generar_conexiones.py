@@ -69,12 +69,12 @@ def etiqueta(x, y, titulo, sub, color="#1a1a1a"):
 
 TXT = {
     "es": dict(
-        titulo="Bajo Control · cómo se conecta", sub="La POD Express Bass es el cerebro: procesa el sonido. Se maneja por USB MIDI desde la computadora o desde un controlador de piso.",
+        titulo="Bajo Control · cómo se conecta", sub="La POD Express Bass es el cerebro: procesa el sonido. Se maneja por USB MIDI desde la computadora o desde un controlador de piso o de escritorio.",
         pod="POD Express Bass", pod_sub="el sonido sale de acá",
         bajo="Bajo", bajo_sub="entrada IN",
         amp="Amplificador o auriculares", amp_sub="salida OUT / PHONES",
         compu="A · Computadora", compu_sub="Chrome + controlador web (Web MIDI)",
-        ctrl="B · Controlador de piso", ctrl_sub="ESP32-S3 (USB host) o Raspberry Pi",
+        ctrl="B · Controlador de piso o escritorio", ctrl_sub="ESP32-S3 (USB host) o Raspberry Pi",
         fuente="Fuente 9 V", fuente_ctrl="Fuente 5 V",
         o="o",
         l_audio="Audio (cable de instrumento)", l_usb="USB-C · MIDI (órdenes SysEx)", l_pwr="Alimentación",
@@ -82,12 +82,12 @@ TXT = {
         nota="Con la opción B no hace falta computadora: el controlador hace de \"app\" y manda las mismas órdenes del protocolo.",
     ),
     "en": dict(
-        titulo="Bajo Control · how it connects", sub="The POD Express Bass is the brain: it processes the sound. It is driven over USB MIDI from a computer or from a floor controller.",
+        titulo="Bajo Control · how it connects", sub="The POD Express Bass is the brain: it processes the sound. It is driven over USB MIDI from a computer or from a floor or desktop controller.",
         pod="POD Express Bass", pod_sub="the sound comes out here",
         bajo="Bass", bajo_sub="IN jack",
         amp="Amplifier or headphones", amp_sub="OUT / PHONES",
         compu="A · Computer", compu_sub="Chrome + web controller (Web MIDI)",
-        ctrl="B · Floor controller", ctrl_sub="ESP32-S3 (USB host) or Raspberry Pi",
+        ctrl="B · Floor or desktop controller", ctrl_sub="ESP32-S3 (USB host) or Raspberry Pi",
         fuente="9 V supply", fuente_ctrl="5 V supply",
         o="or",
         l_audio="Audio (instrument cable)", l_usb="USB-C · MIDI (SysEx commands)", l_pwr="Power",
