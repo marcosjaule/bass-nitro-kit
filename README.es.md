@@ -20,8 +20,10 @@ en una pedalera chica, que además funciona como placa de sonido por USB.
 Para alguien que está aprendiendo es **perfecta**. En lugar de gastar en un pedal acá y otro allá, que después no sabés
 si vas a usar, tenés todo en un solo equipo para probar, comparar y descubrir qué sonido te gusta. Es un equipazo.
 
-Bajo Control nació de las ganas de sacarle todavía más jugo: más controles a mano y entender qué hace cada perilla
-mientras tocás.
+Bajo Control nació como un proyecto **para aprender a hacer tu propio controlador**. La POD pone el sonido y funciona
+como un **motor de caja negra perfecto**: adentro ya están los amps y los efectos, con la calidad de Line 6, y uno sólo
+tiene que saber qué mensajes mandarle. Así te podés concentrar en lo divertido, que es diseñar tu controlador:
+perillas, botones, pantalla, gráficos, y aprender en el camino cómo funciona el MIDI, la electrónica y el sonido.
 
 > Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Cada uno lo usa con su pedalera bajo su propia
 > responsabilidad. Ver [Marcas, propiedad y responsabilidad](#marcas-propiedad-y-responsabilidad).

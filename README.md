@@ -24,8 +24,10 @@ For someone who's learning it's **perfect**. Instead of spending money on one pe
 may never end up using, you get everything in a single unit to try, compare and discover the sound you like. It's a
 great piece of gear.
 
-Bajo Control was born from wanting to get even more out of it: more controls at hand, and understanding what every
-knob does while you play.
+Bajo Control started as a project **to learn how to build your own controller**. The POD provides the sound and works
+as a **perfect black-box engine**: the amps and effects are already inside, with Line 6 quality, and all you need to
+know is which messages to send it. That lets you focus on the fun part, designing your controller: knobs, buttons, a
+screen, graphics, and learning along the way how MIDI, electronics and sound work.
 
 > Personal project, not affiliated with Line 6 or any manufacturer. Everyone uses it with their own pedal at their own
 > risk. See [Trademarks, ownership and liability](#trademarks-ownership-and-liability).
