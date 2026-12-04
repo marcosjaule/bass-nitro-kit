@@ -11,7 +11,20 @@ bloques, en tiempo real.
 Todo salió de **observar los mensajes MIDI** que intercambian POD Express Edit y la pedalera, y de comprobar que la
 pedalera acepta esos mismos mensajes mandados desde un programa propio. No se modificó la app ni el firmware.
 
-> Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Ver [Marcas y propiedad](#marcas-y-propiedad).
+## Por qué la POD Express
+
+Compré la POD Express Bass porque conocía la trayectoria de Line 6 y la calidad de sus efectos: los modelos vienen de
+la familia HX, la misma de sus equipos grandes. Y es un **todo en uno**: amps, gabinetes, compresores, synths y efectos
+en una pedalera chica, que además funciona como placa de sonido por USB.
+
+Para alguien que está aprendiendo es **perfecta**. En lugar de gastar en un pedal acá y otro allá, que después no sabés
+si vas a usar, tenés todo en un solo equipo para probar, comparar y descubrir qué sonido te gusta. Es un equipazo.
+
+Bajo Control nació de las ganas de sacarle todavía más jugo: más controles a mano y entender qué hace cada perilla
+mientras tocás.
+
+> Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Cada uno lo usa con su pedalera bajo su propia
+> responsabilidad. Ver [Marcas, propiedad y responsabilidad](#marcas-propiedad-y-responsabilidad).
 
 ## Prueba rápida (2 minutos)
 
@@ -111,15 +124,21 @@ Cada orden es un SysEx de Line 6 (`F0 00 01 0C 25 07 4D 00 …`) con un contador
 bytes. Cambiar una perilla son dos mensajes: un anuncio (orden 10) y el dato `<bloque> <parámetro> <tipo> <valor>`.
 El detalle está en [`docs/protocolo.md`](docs/protocolo.md).
 
-## Marcas y propiedad
+## Marcas, propiedad y responsabilidad
 
-**Line 6, POD, POD Express, POD Express Bass y POD Express Edit son marcas registradas de Line 6, Inc.** y/o sus
-empresas relacionadas. Todos los demás nombres de productos y marcas que se mencionan (incluidos los de los
-amplificadores y efectos en los que se basan los modelos) **pertenecen a sus respectivos dueños, no a mí**.
+**La POD Express Bass no es mía: es un producto de Line 6.** Line 6, POD, POD Express, POD Express Bass y POD Express
+Edit son marcas registradas de Line 6, Inc. (Yamaha Guitar Group) y/o sus empresas relacionadas. Todos los demás
+nombres de productos y marcas que se mencionan (incluidos los de los amplificadores y efectos en los que se basan los
+modelos) **pertenecen a sus respectivos dueños, no a mí**.
 
 Este proyecto **no está afiliado, avalado ni patrocinado** por Line 6 ni por ningún otro fabricante. La información
 del protocolo sale sólo de observar los mensajes MIDI entre la app oficial y la pedalera; no se modificó ni se
-redistribuye software ni firmware de nadie. Usalo bajo tu propia responsabilidad.
+redistribuye software ni firmware de nadie.
+
+**Cada uno usa su pedalera como quiera y bajo su propia responsabilidad.** Este proyecto se comparte tal como está,
+sin garantías de ningún tipo: no me hago responsable por daños, pérdida de presets o configuraciones, fallas de
+funcionamiento ni por la pérdida de la garantía del fabricante que pudieran resultar de usarlo. Para soporte oficial
+del equipo, contactá a Line 6.
 
 ## Licencia
 

@@ -14,7 +14,21 @@ Everything comes from **observing the MIDI messages** exchanged between POD Expr
 checking that the pedal accepts those same messages sent by a separate program. Neither the app nor the firmware was
 modified.
 
-> Personal project, not affiliated with Line 6 or any manufacturer. See [Trademarks and ownership](#trademarks-and-ownership).
+## Why the POD Express
+
+I bought the POD Express Bass because I knew Line 6's track record and the quality of its effects: the models come
+from the HX family, the same as its bigger units. And it's an **all-in-one**: amps, cabs, compressors, synths and
+effects in a small pedal that also works as a USB audio interface.
+
+For someone who's learning it's **perfect**. Instead of spending money on one pedal here and another there that you
+may never end up using, you get everything in a single unit to try, compare and discover the sound you like. It's a
+great piece of gear.
+
+Bajo Control was born from wanting to get even more out of it: more controls at hand, and understanding what every
+knob does while you play.
+
+> Personal project, not affiliated with Line 6 or any manufacturer. Everyone uses it with their own pedal at their own
+> risk. See [Trademarks, ownership and liability](#trademarks-ownership-and-liability).
 
 ## Quick test (2 minutes)
 
@@ -113,15 +127,20 @@ Every command is a Line 6 SysEx (`F0 00 01 0C 25 07 4D 00 …`) with a counter, 
 bytes. Turning a knob takes two messages: an announcement (command 10) and the data
 `<block> <parameter> <type> <value>`. Details in [`docs/en/protocol.md`](docs/en/protocol.md).
 
-## Trademarks and ownership
+## Trademarks, ownership and liability
 
-**Line 6, POD, POD Express, POD Express Bass and POD Express Edit are trademarks of Line 6, Inc.** and/or its related
-companies. All other product names and brands mentioned (including those of the amplifiers and effects the models are
-based on) **belong to their respective owners, not to me**.
+**The POD Express Bass is not mine: it's a Line 6 product.** Line 6, POD, POD Express, POD Express Bass and POD
+Express Edit are trademarks of Line 6, Inc. (Yamaha Guitar Group) and/or its related companies. All other product
+names and brands mentioned (including those of the amplifiers and effects the models are based on) **belong to their
+respective owners, not to me**.
 
 This project is **not affiliated with, endorsed or sponsored by** Line 6 or any other manufacturer. The protocol
 information comes only from observing the MIDI messages between the official app and the pedal; no one's software or
-firmware was modified or is redistributed. Use it at your own risk.
+firmware was modified or is redistributed.
+
+**Everyone uses their pedal as they wish and at their own risk.** This project is provided as is, without warranty of
+any kind: I am not liable for any damage, loss of presets or settings, malfunction, or loss of the manufacturer's
+warranty that may result from using it. For official support, contact Line 6.
 
 ## License
 
