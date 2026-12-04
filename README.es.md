@@ -7,6 +7,8 @@
 Como un turbo que se le acopla al motor de un auto, no toca nada adentro de la pedalera: se le conecta por USB y le
 suma más controles, presets ilimitados y sonidos de temas hechos con IA.
 
+**[▶ Probalo en vivo](https://marcosjaule.github.io/bass-nitro-kit/?lang=es)** (Chrome o Edge; sin la pedalera funciona como simulador)
+
 🇬🇧 [English version](README.md)
 
 Investigación del **protocolo MIDI por USB de la Line 6 POD Express Bass** y un **controlador web** que maneja la
@@ -43,6 +45,8 @@ perillas, botones, pantalla, gráficos, y aprender en el camino cómo funciona e
 | Sonidos de temas | armarlos a mano | pedírselos a una IA con [el prompt](docs/es/prompt-ia.md), pegar el resultado y listo *(en desarrollo)* |
 
 ## Prueba rápida (2 minutos)
+
+Lo más rápido: abrí la **[demo en vivo](https://marcosjaule.github.io/bass-nitro-kit/?lang=es)**. Para correrlo en tu compu:
 
 Sólo hace falta **Chrome** (o Edge) y **Python 3** (en macOS ya viene).
 

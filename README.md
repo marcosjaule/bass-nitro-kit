@@ -7,6 +7,8 @@
 Like a turbo bolted onto a car engine, it doesn't touch the pedal's insides: it plugs into it over USB and gives it
 more controls, unlimited presets and song tones made with AI.
 
+**[▶ Try it live](https://marcosjaule.github.io/bass-nitro-kit/)** (Chrome or Edge; works as a simulator without the pedal)
+
 🇦🇷 [Versión en castellano](README.es.md)
 
 Research on the **USB MIDI protocol of the Line 6 POD Express Bass**, plus a **web controller** that drives the pedal
@@ -45,6 +47,8 @@ screen, graphics, and learning along the way how MIDI, electronics and sound wor
 | Song tones | build them by hand | ask an AI with [the prompt](docs/ai-prompt.md), paste the result, done *(in development)* |
 
 ## Quick test (2 minutes)
+
+The fastest way: open the **[live demo](https://marcosjaule.github.io/bass-nitro-kit/)**. To run it locally:
 
 All you need is **Chrome** (or Edge) and **Python 3** (already included in macOS).
 
