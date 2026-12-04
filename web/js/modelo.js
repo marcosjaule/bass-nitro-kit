@@ -1,5 +1,5 @@
 // Catálogo de modelos, formato de valores, ayudas y asignación de controles.
-// Los modelos salen de datos/modelos.json: los mapeados observando los mensajes MIDI (ver docs/protocolo.md).
+// Los modelos salen de datos/modelos.json: los mapeados observando los mensajes MIDI (see docs/protocol.md).
 // Los que tienen "sinMapear" todavía no tienen códigos: se muestran pero no se mandan a la pedalera.
 
 export const BLOQUES = ["GATE", "COMP", "SYNTH", "DIST", "AMP", "CAB", "MOD/DLY"];

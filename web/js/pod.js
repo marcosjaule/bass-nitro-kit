@@ -1,5 +1,5 @@
 // Conexión real con la POD Express Bass por USB (Web MIDI, Chrome).
-// Protocolo en ../../docs/protocolo.md. Sólo se mandan los parámetros con código conocido.
+// Protocolo en ../../docs/protocol.md. Sólo se mandan los parámetros con código conocido.
 
 const CABECERA = [0xF0, 0x00, 0x01, 0x0C, 0x25, 0x07, 0x4D, 0x00];
 const NUM_BLOQUE = { GATE: 0, AMP: 2, CAB: 3, COMP: 4, SYNTH: 5 };

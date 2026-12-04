@@ -1,5 +1,5 @@
 {
- "nota": "Modelos de la POD Express Bass mapeados observando los mensajes MIDI entre POD Express Edit y la pedalera. Ver docs/protocolo.md.",
+ "nota": "Modelos de la POD Express Bass mapeados observando los mensajes MIDI entre POD Express Edit y la pedalera. See docs/protocol.md.",
  "modelos": [
   {
    "bloque": "SYNTH",

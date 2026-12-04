@@ -6,7 +6,7 @@ Uso:  python3 pod.py parametro <bloque> <parametro> <valor>
       python3 pod.py parametro 2 1 0.42       # amp · Drive = 0,42
 
 Cerrá POD Express Edit antes: si está abierta, su contador y el nuestro se pisan.
-Ver protocolo.md.
+See docs/protocol.md.
 """
 import struct, subprocess, sys, json
 from pathlib import Path
