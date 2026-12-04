@@ -12,9 +12,9 @@ en el controlador.
 ## Cómo se usa
 
 1. Copiá el prompt de abajo en ChatGPT (o cualquier chat de IA) y completá el tema al final.
-2. Opcional: si otra app ya te dio un tono (por ejemplo una app "tone builder" de otra pedalera), pegale también la
+2. Opcional: si otra app ya te dio un tono (por ejemplo una app de IA que saca sonidos de temas para otra pedalera), pegale también la
    cadena y los valores. Así la IA **traduce** un preset concreto en lugar de adivinar. Así se hicieron los tres
-   ejemplos de abajo: GP Tone Builder (la app con IA de Valeton) propuso el tono y se tradujo a modelos de la POD.
+   ejemplos de abajo: una app de IA para otra pedalera propuso el tono y se tradujo a modelos de la POD.
 3. Copiá el JSON que te devuelve, abrí el controlador → **Presets → pegar → Importar**. Con la POD conectada, se manda
    a la pedalera. También acepta archivos (**Abrir archivo**) y listas de presets.
 
@@ -88,4 +88,3 @@ Son puntos de partida, no copias exactas de las grabaciones. El gabinete todaví
 - La IA se puede equivocar: escuchá el resultado y ajustá las perillas. El oído tiene la última palabra.
 - En el catálogo están sólo los modelos mapeados (gate, compresores, synths, amps). Cuando se mapeen DIST, gabinete y
   MOD/DLY se pueden sumar a la lista.
-- GP Tone Builder y Valeton son marcas de sus dueños; se nombran sólo como el ejemplo que se usó.

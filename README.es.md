@@ -80,8 +80,8 @@ POD Express Bass lo pueda completar siguiendo el mismo método ([cómo mapear](d
   navegador; en un controlador físico, en una tarjeta SD o memoria flash) y, al elegir uno con la POD conectada, le
   manda el preset entero por MIDI: el modelo y cada perilla de cada bloque. El panel **Presets** permite crearlos,
   borrarlos, importarlos y exportarlos como archivos JSON.
-- **Sonidos de temas con IA.** Elegimos temas, una IA propuso el sonido de bajo de cada uno (GP Tone Builder, la app
-  con IA de Valeton) y lo tradujimos a los modelos de la POD. Ahora se puede hacer lo mismo con ChatGPT o cualquier
+- **Sonidos de temas con IA.** Elegimos temas, una app de IA que saca el sonido de un tema (separa el bajo de la grabación
+  y propone ajustes para otra pedalera) sugirió el sonido de cada uno, y lo tradujimos a los modelos de la POD. Ahora se puede hacer lo mismo con ChatGPT o cualquier
   chat de IA: [`docs/es/prompt-ia.md`](docs/es/prompt-ia.md) tiene un prompt listo para pegar, con el catálogo de
   modelos y perillas, para que la IA conteste en el formato del controlador. Pegás el resultado en **Importar** y va a
   la pedalera. Ejemplos: *Livin' On A Prayer* (probado), *(I Just) Died In Your Arms* y *Knockin' On Heaven's Door*,
@@ -159,8 +159,7 @@ El detalle está en [`docs/es/protocolo.md`](docs/es/protocolo.md).
 ## Marcas, propiedad y responsabilidad
 
 **La POD Express Bass no es mía: es un producto de Line 6.** Line 6, POD, POD Express, POD Express Bass y POD Express
-Edit son marcas registradas de Line 6, Inc. (Yamaha Guitar Group) y/o sus empresas relacionadas. GP Tone Builder y Valeton son marcas de sus
-respectivos dueños. Todos los demás
+Edit son marcas registradas de Line 6, Inc. (Yamaha Guitar Group) y/o sus empresas relacionadas. Todos los demás
 nombres de productos y marcas que se mencionan (incluidos los de los amplificadores y efectos en los que se basan los
 modelos) **pertenecen a sus respectivos dueños, no a mí**.
 

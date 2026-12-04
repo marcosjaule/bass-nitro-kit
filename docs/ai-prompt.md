@@ -11,9 +11,10 @@ into the controller and it goes straight to the pedal over MIDI. No 21-slot limi
 ## How it works
 
 1. Copy the prompt below into ChatGPT (or any AI chat) and fill in the song at the end.
-2. Optional: if another app already gave you a tone (for example a "tone builder" app for another pedal), paste its
+2. Optional: if another app already gave you a tone (for example an AI tone-matching app for another pedal), paste its
    chain and values too. The AI then **translates** a concrete preset instead of guessing. That's how the three
-   examples below were made: GP Tone Builder (Valeton's AI app) proposed the tone, and it was translated to POD models.
+   examples below were made: an AI tone-matching app for another pedal proposed the tone, and it was translated to
+   POD models.
 3. Copy the JSON it returns, open the controller → **Presets → paste → Importar**. With the POD connected, it's sent
    to the pedal. It also accepts files (**Abrir archivo**) and lists of presets.
 
@@ -85,4 +86,3 @@ They're starting points, not exact copies of the recordings. The cab block isn't
 - The AI can be wrong: check the result by ear and adjust the knobs. Your ears have the last word.
 - Only mapped models are in the catalog (gate, compressors, synths, amps). When DIST, cab and MOD/DLY get mapped,
   they can be added to the list.
-- GP Tone Builder and Valeton are trademarks of their owners; they're mentioned only as the example that was used.

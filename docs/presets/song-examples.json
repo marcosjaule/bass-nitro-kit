@@ -1,7 +1,7 @@
 {
   "app": "Bass Nitro Kit",
   "formato": 1,
-  "nota": "Song tone examples: an AI tone generator (GP Tone Builder) proposed each tone, and it was translated to POD Express Bass models. Starting points, not exact copies of the recordings. / Ejemplos: una IA propuso el tono de cada tema y se tradujo a modelos de la POD Express Bass. Son puntos de partida, no copias exactas de las grabaciones.",
+  "nota": "Song tone examples: an AI tone-matching app proposed each tone, and it was translated to POD Express Bass models. Starting points, not exact copies of the recordings. / Ejemplos: una IA propuso el tono de cada tema y se tradujo a modelos de la POD Express Bass. Son puntos de partida, no copias exactas de las grabaciones.",
   "presets": [
     {
       "nombre": "Livin' On A Prayer",

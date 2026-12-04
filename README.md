@@ -82,8 +82,8 @@ POD Express Bass can complete it using the same method ([how to map](docs/how-to
   browser; on a hardware controller, on an SD card or flash memory) and, when you pick one with the POD connected,
   sends the whole preset over MIDI: the model and every knob of each block. The **Presets** panel can create, delete,
   import and export them as JSON files.
-- **Song tones with AI.** We picked songs, had an AI propose each bass tone (GP Tone Builder, Valeton's AI app) and
-  translated it to the POD's models. Now the same can be done with ChatGPT or any AI chat:
+- **Song tones with AI.** We picked songs, had an AI tone-matching app (one that isolates the bass from the recording and
+  proposes settings for another pedal) suggest each bass tone, and translated it to the POD's models. Now the same can be done with ChatGPT or any AI chat:
   [`docs/ai-prompt.md`](docs/ai-prompt.md) has a ready-to-paste prompt with the catalog of models and knobs, so the
   AI answers in the controller's format. You paste the result in **Importar** and it goes to the pedal.
   Examples: *Livin' On A Prayer* (tested), *(I Just) Died In Your Arms* and *Knockin' On Heaven's Door*, in
@@ -160,8 +160,7 @@ bytes. Turning a knob takes two messages: an announcement (command 10) and the d
 ## Trademarks, ownership and liability
 
 **The POD Express Bass is not mine: it's a Line 6 product.** Line 6, POD, POD Express, POD Express Bass and POD
-Express Edit are trademarks of Line 6, Inc. (Yamaha Guitar Group) and/or its related companies. GP Tone Builder and Valeton are
-trademarks of their respective owners. All other product
+Express Edit are trademarks of Line 6, Inc. (Yamaha Guitar Group) and/or its related companies. All other product
 names and brands mentioned (including those of the amplifiers and effects the models are based on) **belong to their
 respective owners, not to me**.
 
