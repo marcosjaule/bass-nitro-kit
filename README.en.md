@@ -101,22 +101,11 @@ According to the manual, the pedal's USB port **is data only**: the POD does not
   parameter (`pod.py`) and decode MIDI Monitor captures (`leer_captura.py`).
 - **[`docs/en/how-to-capture.md`](docs/en/how-to-capture.md)**: step by step to map what's missing.
 
-## Try the controller
+## Shortcuts and details
 
-You need **Chrome** (or Edge): Web MIDI with SysEx doesn't work in Safari or Firefox. JavaScript modules don't load
-from `file://`, so serve it:
-
-```sh
-cd web
-python3 servidor.py        # http://localhost:8790
-```
-
-On macOS you can also double-click `web/abrir.command`.
-
-- Without the pedal it works as a simulator: blocks, models and knobs move the same, nothing is sent.
-- With the pedal connected over USB, close POD Express Edit and press **CONECTAR POD**. Chrome will ask for permission
-  to use MIDI devices.
-- Shortcuts: `1`–`7` pick a block, `Q W E R / A S D F` knobs (with Shift they go down), `Space` turns the block on or off.
+- Keyboard: `1`–`7` pick a block, `Q W E R / A S D F` knobs (with Shift they go down), `Space` turns the block on or off.
+- Chrome or Edge is required because Web MIDI with SysEx doesn't work in Safari or Firefox, and it has to be opened
+  through the server (not by double-clicking `index.html`) because JavaScript modules don't load from `file://`.
 
 ## How it works, in one line
 

@@ -99,22 +99,11 @@ Según el manual, el USB de la pedalera **es sólo de datos**: la POD no toma co
   (`midi.swift`), mandar un parámetro (`pod.py`) y decodificar capturas de MIDI Monitor (`leer_captura.py`).
 - **[`docs/como-capturar.md`](docs/como-capturar.md)**: el paso a paso para mapear lo que falta.
 
-## Probar el controlador
+## Atajos y detalles
 
-Hace falta **Chrome** (o Edge): Web MIDI con SysEx no anda en Safari ni Firefox. Como los módulos de JavaScript no
-cargan desde `file://`, hay que servirlo:
-
-```sh
-cd web
-python3 servidor.py        # http://localhost:8790
-```
-
-En macOS también se puede abrir con doble clic en `web/abrir.command`.
-
-- Sin la pedalera funciona como simulador: bloques, modelos y perillas se mueven igual, sin mandar nada.
-- Con la pedalera conectada por USB, cerrá POD Express Edit y tocá **CONECTAR POD**. Chrome va a pedir permiso para
-  usar dispositivos MIDI.
-- Atajos: `1`–`7` elegir bloque, `Q W E R / A S D F` perillas (con Shift bajan), `Espacio` prender o apagar el bloque.
+- Teclado: `1`–`7` elegir bloque, `Q W E R / A S D F` perillas (con Shift bajan), `Espacio` prender o apagar el bloque.
+- Hace falta Chrome o Edge porque Web MIDI con SysEx no anda en Safari ni Firefox, y hay que abrirlo con el servidor
+  (no con doble clic en `index.html`) porque los módulos de JavaScript no cargan desde `file://`.
 
 ## Cómo funciona, en una línea
 
