@@ -172,6 +172,13 @@ firmware was modified or is redistributed.
 any kind: I am not liable for any damage, loss of presets or settings, malfunction, or loss of the manufacturer's
 warranty that may result from using it. For official support, contact Line 6.
 
+## Support
+
+If this project helped you or you learned something from it, you can buy me a coffee. It helps me keep building and
+sharing projects like this one.
+
+[![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/marcosjaule)
+
 ## License
 
 [MIT](LICENSE), covering only the code and documentation in this repository. If you complete it or use it for

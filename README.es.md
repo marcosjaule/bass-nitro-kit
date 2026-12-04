@@ -172,6 +172,13 @@ sin garantías de ningún tipo: no me hago responsable por daños, pérdida de p
 funcionamiento ni por la pérdida de la garantía del fabricante que pudieran resultar de usarlo. Para soporte oficial
 del equipo, contactá a Line 6.
 
+## Apoyar el proyecto
+
+Si este proyecto te sirvió o aprendiste algo con él, podés invitarme un café. Me ayuda a seguir armando y compartiendo
+proyectos como este.
+
+[![Invitame un café en Ko-fi](https://img.shields.io/badge/Ko--fi-Invitame%20un%20caf%C3%A9-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/marcosjaule)
+
 ## Licencia
 
 [MIT](LICENSE), sólo para el código y la documentación de este repositorio. Si lo completás o lo usás en otra cosa,
