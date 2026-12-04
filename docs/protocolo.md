@@ -1,5 +1,7 @@
 # Protocolo MIDI por USB de la POD Express Bass
 
+🇬🇧 [English version](en/protocol.md)
+
 Lo que se pudo ver observando los mensajes MIDI que intercambian POD Express Edit y la pedalera
 (con [MIDI Monitor](https://www.snoize.com/midimonitor/) en macOS), y comprobado mandando esos mismos mensajes desde
 un programa propio. No hay nada oficial: si algo no coincide con tu pedalera, abrí un issue.
@@ -38,10 +40,10 @@ F0 00 01 0C 25 07 4D 00 cc 00 01 07 00 04 00 00 00 10 00 00 00 00 BB 00 00 00 PP
 | Amp (02) | Drive | `01 00` | 0 … 1 |
 | Amp (02) | Bass | `11 00` | 0 … 1 |
 | Amp (02) | Mid | `12 00` | 0 … 1 |
-| Comp (04) · OPTICAL | Compress | 649 (`89 02`) | 0 … 1 ✅ espiado |
-| Comp (04) · OPTICAL | Release | 635 (`7B 02`) | 0 … 1 ✅ espiado |
-| Comp (04) · OPTICAL | Mix | 139 (`8B`) | 0 … 1 ✅ espiado |
-| Comp (04) · OPTICAL | Level | 138 (`8A`) | 0 … 1 ✅ espiado |
+| Comp (04) · OPTICAL | Compress | 649 (`89 02`) | 0 … 1 ✅ observado |
+| Comp (04) · OPTICAL | Release | 635 (`7B 02`) | 0 … 1 ✅ observado |
+| Comp (04) · OPTICAL | Mix | 139 (`8B`) | 0 … 1 ✅ observado |
+| Comp (04) · OPTICAL | Level | 138 (`8A`) | 0 … 1 ✅ observado |
 
 | Bloque · modelo | Parámetro | Código | Rango / tipo |
 |---|---|---|---|
@@ -54,7 +56,7 @@ F0 00 01 0C 25 07 4D 00 cc 00 01 07 00 04 00 00 00 10 00 00 00 00 BB 00 00 00 PP
 
 | Bloque · modelo | Parámetro | Código | Rango / tipo |
 |---|---|---|---|
-| Comp (04) · DELUXE (modelo **638**) | Threshold | 601 | −60 … 0 dB ✅ espiado |
+| Comp (04) · DELUXE (modelo **638**) | Threshold | 601 | −60 … 0 dB ✅ observado |
 | Comp (04) · DELUXE | Ratio (selector) | 628 | entero 0 … 5, **tipo 2** ✅ |
 | Comp (04) · DELUXE | Attack | 137 | 0 … 0,2 ✅ |
 | Comp (04) · DELUXE | Release | 635 | 0,05 … 2,5 ✅ |
@@ -64,7 +66,7 @@ F0 00 01 0C 25 07 4D 00 cc 00 01 07 00 04 00 00 00 10 00 00 00 00 BB 00 00 00 PP
 
 | Bloque · modelo | Parámetro | Código | Rango / tipo |
 |---|---|---|---|
-| Comp (04) · LIMITER (modelo **655**) | Gain | 99 | −15 … +15 dB ✅ espiado |
+| Comp (04) · LIMITER (modelo **655**) | Gain | 99 | −15 … +15 dB ✅ observado |
 | Comp (04) · LIMITER | Threshold | 601 | −40 … +22 dB ✅ |
 | Comp (04) · LIMITER | Ratio | 628 | 1 … 40, **float (tipo 4)** — en el DELUXE es selector ✅ |
 | Comp (04) · LIMITER | Attack | 137 | 0 … 0,02 ✅ |
@@ -75,14 +77,14 @@ F0 00 01 0C 25 07 4D 00 cc 00 01 07 00 04 00 00 00 10 00 00 00 00 BB 00 00 00 PP
 
 | Bloque · modelo | Parámetro | Código | Rango / tipo |
 |---|---|---|---|
-| Synth (05) · OCTAVE (modelo **627**) | Normal | 551 | 0 … 1 ✅ espiado (1 de fábrica) |
+| Synth (05) · OCTAVE (modelo **627**) | Normal | 551 | 0 … 1 ✅ observado (1 de fábrica) |
 | Synth (05) · OCTAVE | Octave | 626 | 0 … 1 ✅ (0,85) |
 | Synth (05) · OCTAVE | Level | 138 | −60 … +6 dB ✅ (0) |
 | Synth (05) · OCTAVE | Tone | 198 | 0 … 1 ✅ (0,5) |
 
 | Bloque · modelo | Parámetro | Código | Rango / tipo |
 |---|---|---|---|
-| Synth (05) · GROWL (modelo **625**) | SYNC (llave) | 351 | 0/1, **tipo 3** ✅ espiado |
+| Synth (05) · GROWL (modelo **625**) | SYNC (llave) | 351 | 0/1, **tipo 3** ✅ observado |
 | Synth (05) · GROWL | Speed | 431 | 0 … 15 ✅ (con SYNC apagado) |
 | Synth (05) · GROWL | Note (selector) | 352 | 0 … 18, **tipo 2** ✅ (aparece con SYNC prendido) |
 | Synth (05) · GROWL | Freq | 621 | 0 … 1 ✅ |
@@ -104,6 +106,9 @@ F0 00 01 0C 25 07 4D 00 cc 00 01 07 00 04 00 00 00 10 00 00 00 00 BB 00 00 00 PP
 | Synth (05) · MUTANT | Range (llave) | 617 | 0/1, **tipo 3** (probado, 0 de fábrica) |
 | Synth (05) · MUTANT | Drive (llave) | **1** | 0/1, **tipo 3** (probado, 1) — mismo número que el Drive del amp, en otro bloque |
 | Synth (05) · MUTANT | Mix · Level | 363 · 138 | Mix 0 … 1, Level −60 … +6 dB (probado) |
+
+En las tablas: **observado** = visto moviendo el control en la app; **leído** = visto en la lectura que hace la app
+al cambiar de modelo; **probado** = mandado desde un programa propio y aplicado por la pedalera.
 
 Tipos de dato en los mensajes: **4 = float, 3 = llave on/off, 2 = selector entero**.
 Los códigos de perilla dependen del modelo: no alcanza con el nombre. **El tipo de dato también** (Ratio 628: selector en el DELUXE, float en el LIMITER). Level = 138 parece común a varios bloques (el Level del gate también es 138).

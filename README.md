@@ -1,5 +1,7 @@
 # POD Express Bass · control MIDI por USB desde el navegador
 
+🇬🇧 [English version](README.en.md)
+
 Investigación del **protocolo MIDI por USB de la Line 6 POD Express Bass** y un **controlador web** que maneja la
 pedalera desde Chrome, sin instalar nada: elegir el modelo de cada bloque, mover las perillas y prender o apagar
 bloques, en tiempo real.
@@ -7,7 +9,7 @@ bloques, en tiempo real.
 Todo salió de **observar los mensajes MIDI** que intercambian POD Express Edit y la pedalera, y de comprobar que la
 pedalera acepta esos mismos mensajes mandados desde un programa propio. No se modificó la app ni el firmware.
 
-> Proyecto personal, sin relación con Line 6. "POD" y "Line 6" son marcas de sus dueños.
+> Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Ver [Marcas y propiedad](#marcas-y-propiedad).
 
 ## Estado
 
@@ -24,6 +26,36 @@ POD Express Bass lo pueda completar siguiendo el mismo método ([cómo mapear](d
 | Distorsión | ⏳ sin mapear |
 | Mod / Delay | ⏳ sin mapear |
 | Presets completos | ⏳ sin mapear |
+
+## Capturas
+
+El controlador web simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
+propia pantalla, y las perillas sólo se prenden si el modelo las usa.
+
+![El controlador con el amp GRIT](docs/img/controlador.png)
+
+| | |
+|---|---|
+| ![Amp VINTAGE](docs/img/amp-vintage.png) | ![Amp ROUND](docs/img/amp-round.png) |
+| ![Compresor OPTICAL](docs/img/comp-optical.png) | ![Synth OCTAVE](docs/img/synth-octave.png) |
+
+## Hacia un controlador físico
+
+La idea original era un **controlador de piso propio** para la POD: pantalla, perillas con aro de LEDs, botones
+por bloque y pisadas, enchufado por USB a la pedalera. El controlador web es el prototipo de esa interfaz.
+
+Como todo pasa por **USB MIDI** con mensajes SysEx documentados, se puede armar con hardware chico y barato:
+
+- **ESP32-S3** (o cualquier placa con **USB OTG en modo host**, como Teensy 4.1 o RP2040 con USB host): hace de
+  "computadora" para la POD, manda el latido de sesión cada 5 s y las órdenes de [`docs/protocolo.md`](docs/protocolo.md)
+  (cambiar parámetro, cambiar de modelo, leer). Encoders o potenciómetros para las perillas, botones para los bloques,
+  una pantalla chica SPI (ST7789, ILI9341) y anillos de LEDs WS2812. Con la librería de USB Host de ESP-IDF o
+  TinyUSB y su clase MIDI alcanza.
+- **Raspberry Pi** con una pantalla de 4,3": corre este mismo controlador web en Chromium a pantalla completa, con
+  Web MIDI, y lee perillas y botones por GPIO. Era el plan inicial.
+
+Ojo con la alimentación: en USB el host entrega los 5 V. La POD tiene su propia fuente, pero conviene que la placa
+pueda alimentar el bus.
 
 ## Qué hay
 
@@ -58,6 +90,17 @@ Cada orden es un SysEx de Line 6 (`F0 00 01 0C 25 07 4D 00 …`) con un contador
 bytes. Cambiar una perilla son dos mensajes: un anuncio (orden 10) y el dato `<bloque> <parámetro> <tipo> <valor>`.
 El detalle está en [`docs/protocolo.md`](docs/protocolo.md).
 
+## Marcas y propiedad
+
+**Line 6, POD, POD Express, POD Express Bass y POD Express Edit son marcas registradas de Line 6, Inc.** y/o sus
+empresas relacionadas. Todos los demás nombres de productos y marcas que se mencionan (incluidos los de los
+amplificadores y efectos en los que se basan los modelos) **pertenecen a sus respectivos dueños, no a mí**.
+
+Este proyecto **no está afiliado, avalado ni patrocinado** por Line 6 ni por ningún otro fabricante. La información
+del protocolo sale sólo de observar los mensajes MIDI entre la app oficial y la pedalera; no se modificó ni se
+redistribuye software ni firmware de nadie. Usalo bajo tu propia responsabilidad.
+
 ## Licencia
 
-[MIT](LICENSE). Si lo completás o lo usás en otra cosa, me encantaría saberlo.
+[MIT](LICENSE), sólo para el código y la documentación de este repositorio. Si lo completás o lo usás en otra cosa,
+me encantaría saberlo.

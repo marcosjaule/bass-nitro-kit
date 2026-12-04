@@ -1,5 +1,7 @@
 # Cómo mapear un bloque o un modelo nuevo
 
+🇬🇧 [English version](en/how-to-capture.md)
+
 Así se sacaron todos los códigos de este proyecto. Con una POD Express Bass, POD Express Edit y una Mac
 se puede completar lo que falta (DIST, gabinete, MOD/DLY) en una tarde.
 

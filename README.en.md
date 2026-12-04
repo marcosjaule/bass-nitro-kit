@@ -1,0 +1,107 @@
+# POD Express Bass · USB MIDI control from the browser
+
+🇦🇷 [Versión en castellano](README.md)
+
+Research on the **USB MIDI protocol of the Line 6 POD Express Bass**, plus a **web controller** that drives the pedal
+from Chrome with nothing to install: pick the model of each block, turn the knobs and switch blocks on and off, in
+real time.
+
+Everything comes from **observing the MIDI messages** exchanged between POD Express Edit and the pedal, and from
+checking that the pedal accepts those same messages sent by a separate program. Neither the app nor the firmware was
+modified.
+
+> Personal project, not affiliated with Line 6 or any manufacturer. See [Trademarks and ownership](#trademarks-and-ownership).
+
+## Status
+
+The project is **unfinished**: I sold the pedal, so I can't keep mapping it. I'm publishing it so someone else with a
+POD Express Bass can complete it using the same method ([how to map](docs/en/how-to-capture.md)).
+
+| Block | Status |
+|---|---|
+| Gate | ✅ Threshold, Decay, Level |
+| Compressor | ✅ all 4 models (OPTICAL, LA, DELUXE, LIMITER) |
+| Synth | ✅ all 4 models (OCTAVE, GROWL, STRING, MUTANT) |
+| Amp | ✅ all 7 models plus "none" (all captured; sending from the controller confirmed with GRIT, the rest still to test) |
+| Cab | ⏳ we only know the pedal changes it on its own when you pick an amp |
+| Distortion | ⏳ not mapped |
+| Mod / Delay | ⏳ not mapped |
+| Full presets | ⏳ not mapped |
+
+## Screenshots
+
+The web controller simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
+screen, and the knobs only light up when the model uses them. (The interface is in Spanish.)
+
+![The controller with the GRIT amp](docs/img/controlador.png)
+
+| | |
+|---|---|
+| ![VINTAGE amp](docs/img/amp-vintage.png) | ![ROUND amp](docs/img/amp-round.png) |
+| ![OPTICAL compressor](docs/img/comp-optical.png) | ![OCTAVE synth](docs/img/synth-octave.png) |
+
+## Towards a hardware controller
+
+The original idea was a **custom floor controller** for the POD: a screen, knobs with LED rings, block buttons and
+footswitches, plugged into the pedal over USB. The web controller is the prototype of that interface.
+
+Since everything goes over **USB MIDI** with documented SysEx messages, it can be built with small, cheap hardware:
+
+- **ESP32-S3** (or any board with **USB OTG in host mode**, such as a Teensy 4.1 or an RP2040 with USB host): it acts
+  as the "computer" for the POD, sends the session heartbeat every 5 s and the commands from
+  [`docs/en/protocol.md`](docs/en/protocol.md) (set a parameter, change model, read). Encoders or potentiometers for
+  the knobs, buttons for the blocks, a small SPI screen (ST7789, ILI9341) and WS2812 LED rings. The ESP-IDF USB Host
+  library or TinyUSB with its MIDI class is enough.
+- **Raspberry Pi** with a 4.3" screen: runs this same web controller in Chromium full screen, with Web MIDI, and reads
+  knobs and buttons through GPIO. That was the initial plan.
+
+Mind the power: on USB the host supplies the 5 V. The POD has its own power supply, but the board should be able to
+power the bus.
+
+## What's inside
+
+- **[`docs/en/protocol.md`](docs/en/protocol.md)**: message format, 7-bit packing, commands (set a parameter, change
+  model, read a parameter, session) and the code table for every block and model.
+- **[`web/`](web)**: the controller. It simulates a floor controller with a screen, knobs and buttons; with
+  **CONECTAR POD** (connect POD) it sends the changes to the real pedal through Web MIDI.
+- **[`herramientas/`](herramientas)**: command-line tools for macOS: send and listen to SysEx (`midi.swift`), send a
+  parameter (`pod.py`) and decode MIDI Monitor captures (`leer_captura.py`).
+- **[`docs/en/how-to-capture.md`](docs/en/how-to-capture.md)**: step by step to map what's missing.
+
+## Try the controller
+
+You need **Chrome** (or Edge): Web MIDI with SysEx doesn't work in Safari or Firefox. JavaScript modules don't load
+from `file://`, so serve it:
+
+```sh
+cd web
+python3 servidor.py        # http://localhost:8790
+```
+
+On macOS you can also double-click `web/abrir.command`.
+
+- Without the pedal it works as a simulator: blocks, models and knobs move the same, nothing is sent.
+- With the pedal connected over USB, close POD Express Edit and press **CONECTAR POD**. Chrome will ask for permission
+  to use MIDI devices.
+- Shortcuts: `1`–`7` pick a block, `Q W E R / A S D F` knobs (with Shift they go down), `Space` turns the block on or off.
+
+## How it works, in one line
+
+Every command is a Line 6 SysEx (`F0 00 01 0C 25 07 4D 00 …`) with a counter, a type and data packed in groups of 7
+bytes. Turning a knob takes two messages: an announcement (command 10) and the data
+`<block> <parameter> <type> <value>`. Details in [`docs/en/protocol.md`](docs/en/protocol.md).
+
+## Trademarks and ownership
+
+**Line 6, POD, POD Express, POD Express Bass and POD Express Edit are trademarks of Line 6, Inc.** and/or its related
+companies. All other product names and brands mentioned (including those of the amplifiers and effects the models are
+based on) **belong to their respective owners, not to me**.
+
+This project is **not affiliated with, endorsed or sponsored by** Line 6 or any other manufacturer. The protocol
+information comes only from observing the MIDI messages between the official app and the pedal; no one's software or
+firmware was modified or is redistributed. Use it at your own risk.
+
+## License
+
+[MIT](LICENSE), covering only the code and documentation in this repository. If you complete it or use it for
+something else, I'd love to hear about it.
