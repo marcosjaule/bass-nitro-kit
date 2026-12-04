@@ -166,4 +166,17 @@ button { font: inherit; }
   background: #f4f2ee; border-radius: 8px; padding: 10px; font-size: 10.5px; line-height: 1.4;
 }
 
+.en-desarrollo { font-size: 9.5px; letter-spacing: .5px; background: #ffe7b3; color: #7a5200; padding: 2px 6px; border-radius: 4px; margin-left: 4px; vertical-align: 1px; }
+.botonera { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.botonera button, .boton-archivo {
+  flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid #c9c9c9; background: #f7f6f3;
+  font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; margin: 0;
+}
+.botonera button.principal { background: #1f2124; color: #fff; border-color: #1f2124; }
+.panel textarea {
+  display: block; width: 100%; box-sizing: border-box; margin-bottom: 8px; padding: 8px; border-radius: 8px;
+  border: 1px solid #d0d0d0; font: 11px/1.4 ui-monospace, Menlo, monospace; resize: vertical;
+}
+#importar-aviso { margin: 0 0 4px; white-space: pre-line; }
+#importar-aviso.error { color: #b3261e; }
 .boton.conectada { border-color: #3ecf6e; color: #3ecf6e; font-size: 11px; }

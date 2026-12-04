@@ -4,7 +4,7 @@ import { PRESETS_INICIALES } from "./presets.js";
 import { dibujar } from "./pantallas.js";
 import * as pod from "./pod.js";
 
-const CLAVE = "pod-express-bass-midi-v1";
+const CLAVE = "pod-express-bass-midi-v1";   // se mantiene para no perder presets guardados
 const $ = (id) => document.getElementById(id);
 
 const estado = {
@@ -83,7 +83,94 @@ function apretarFuncion(p) {
   const v = bloqueActual().valores[p.id];
   cambiarValor(p, v >= p.max ? p.min : v + 1);
 }
-function cambiarPreset(d) { estado.indice = (estado.indice + d + estado.presets.length) % estado.presets.length; estado.pagina = 0; estado.ultima = null; dibujarTodo(); }
+function cambiarPreset(d) {
+  estado.indice = (estado.indice + d + estado.presets.length) % estado.presets.length; estado.pagina = 0; estado.ultima = null;
+  mandarPreset(); dibujarTodo();
+}
+
+// ---------------------------------------------------------------- presets: importar / exportar (en desarrollo)
+// Los presets se guardan en el navegador, sin límite de cantidad: al elegir uno, si la POD está conectada,
+// se le manda entero (modelo y valores de cada bloque). La pedalera sólo tiene 21 lugares; acá no hay tope.
+function mandarPreset(p = presetActual()) {
+  if (!pod.conectada()) return;
+  for (const b of BLOQUES) pod.prenderBloque(b, p.bloques[b]);
+}
+// Preset "limpio" para mostrar, copiar o exportar: ids de modelo y valores redondeados.
+function limpio(p) {
+  return {
+    nombre: p.nombre, tempo: p.tempo,
+    bloques: Object.fromEntries(BLOQUES.map((b) => [b, {
+      on: p.bloques[b].on, modelo: p.bloques[b].modelo,
+      valores: Object.fromEntries(Object.entries(p.bloques[b].valores).map(([k, v]) => [k, Math.round(v * 1000) / 1000])),
+    }])),
+  };
+}
+const sinAcentos = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+function nombreBloque(k) {
+  const s = sinAcentos(k);
+  if (["mod", "dly", "delay", "moddly", "moddelay", "modulation"].includes(s)) return "MOD/DLY";
+  if (["compressor", "compresor"].includes(s)) return "COMP";
+  if (["distortion", "distorsion", "drive"].includes(s)) return "DIST";
+  if (["cabinet", "gabinete"].includes(s)) return "CAB";
+  if (["noisegate", "puerta"].includes(s)) return "GATE";
+  return BLOQUES.find((b) => sinAcentos(b) === s);
+}
+// Acepta un preset suelto, una lista o un archivo exportado; tolera nombres en inglés o castellano.
+function leerPresets(texto) {
+  const avisos = [];
+  let d;
+  try { d = JSON.parse(texto.trim().replace(/^```(?:json)?|```$/g, "")); }
+  catch (e) { throw new Error("No es un JSON válido: " + e.message); }
+  const lista = Array.isArray(d) ? d : Array.isArray(d.presets) ? d.presets : [d];
+  const presets = lista.map((x, i) => {
+    const nombre = String(x.nombre ?? x.name ?? `Importado ${i + 1}`).slice(0, 40);
+    const entrada = x.bloques ?? x.blocks ?? {};
+    const bloques = {};
+    for (const [k, v] of Object.entries(entrada)) {
+      const b = nombreBloque(k);
+      if (!b) { avisos.push(`${nombre}: bloque desconocido "${k}", se ignora.`); continue; }
+      bloques[b] = v;
+    }
+    const p = { nombre, tempo: Math.round(+(x.tempo ?? x.bpm) || 120), bloques: {} };
+    for (const b of BLOQUES) {
+      const v = bloques[b];
+      const posibles = modelosDe(b);
+      let m = posibles[0];
+      if (v?.modelo ?? v?.model) {
+        const buscado = sinAcentos(v.modelo ?? v.model);
+        const hallado = posibles.find((q) => sinAcentos(q.id) === buscado || sinAcentos(q.nombre) === buscado || sinAcentos(q.id).endsWith(buscado));
+        if (hallado) m = hallado; else avisos.push(`${nombre}: modelo "${v.modelo ?? v.model}" no existe en ${b}, uso ${m.nombre}.`);
+      }
+      const valores = valoresDeFabrica(m);
+      for (const [pk, pv] of Object.entries(v?.valores ?? v?.values ?? {})) {
+        const par = m.params.find((q) => sinAcentos(q.id) === sinAcentos(pk) || sinAcentos(q.nombre) === sinAcentos(pk));
+        if (!par || typeof pv !== "number") { avisos.push(`${nombre}: ${b} · "${pk}" no es una perilla de ${m.nombre}, se ignora.`); continue; }
+        valores[par.id] = Math.max(par.min, Math.min(par.max, pv));
+      }
+      if (m.sinMapear && v?.on) avisos.push(`${nombre}: ${b} · ${m.nombre} todavía no está mapeado; se muestra pero no se manda a la POD.`);
+      p.bloques[b] = { on: !!(v?.on ?? (v ? true : false)), modelo: m.id, valores, memoria: {} };
+    }
+    return p;
+  });
+  return { presets, avisos };
+}
+function avisar(texto, error = false) { const el = $("importar-aviso"); el.textContent = texto; el.classList.toggle("error", error); }
+function importar(texto) {
+  try {
+    const { presets, avisos } = leerPresets(texto);
+    estado.presets.push(...presets);
+    estado.indice = estado.presets.length - presets.length; estado.pagina = 0; estado.ultima = null;
+    mandarPreset(); dibujarTodo();
+    avisar(`✓ ${presets.length === 1 ? `"${presets[0].nombre}" importado` : `${presets.length} presets importados`}${pod.conectada() ? " y mandado a la POD" : ""}.` + (avisos.length ? "\n" + avisos.slice(0, 6).join("\n") : ""));
+    $("importar-texto").value = "";
+  } catch (e) { avisar(e.message, true); }
+}
+function exportar() {
+  const datos = { app: "Bass Nitro Kit", formato: 1, presets: estado.presets.map(limpio) };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(datos, null, 2)], { type: "application/json" }));
+  const a = Object.assign(document.createElement("a"), { href: url, download: "bass-nitro-kit-presets.json" });
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 // ---------------------------------------------------------------- controles virtuales
 const POS_HEX = [[34, 0], [102, 0], [0, 61], [68, 61], [136, 61], [34, 122], [102, 122]];
@@ -180,7 +267,8 @@ function dibujarTodo() {
   const pag = $("pagina");
   pag.textContent = `PÁGINA ${ctx.pagina + 1}/${ctx.paginas}`; pag.disabled = ctx.paginas < 2;
   const p = presetActual();
-  $("json-preset").textContent = JSON.stringify({ nombre: p.nombre, tempo: p.tempo, bloques: Object.fromEntries(BLOQUES.map((b) => [b, { on: p.bloques[b].on, modelo: modelo(p.bloques[b].modelo).nombre, valores: Object.fromEntries(Object.entries(p.bloques[b].valores).map(([k, v]) => [k, Math.round(v * 1000) / 1000])) }])) }, null, 1);
+  $("json-preset").textContent = JSON.stringify(limpio(p), null, 1);
+  $("cuenta-presets").textContent = `${estado.presets.length} preset${estado.presets.length === 1 ? "" : "s"} guardado${estado.presets.length === 1 ? "" : "s"} en este navegador, sin límite (la pedalera tiene 21 lugares). Al elegir uno con la POD conectada, se le manda entero.`;
   guardar();
 }
 
@@ -218,6 +306,19 @@ async function iniciar() {
     }
     catch (err) { marcar(false); alert(err.message); }
   });
+  $("importar").addEventListener("click", () => importar($("importar-texto").value));
+  $("importar-archivo").addEventListener("change", async (e) => { const f = e.target.files[0]; if (f) importar(await f.text()); e.target.value = ""; });
+  $("exportar").addEventListener("click", exportar);
+  $("nuevo-preset").addEventListener("click", () => {
+    const copia = structuredClone(presetActual()); copia.nombre = (copia.nombre + " (copia)").slice(0, 40);
+    estado.presets.splice(estado.indice + 1, 0, copia); estado.indice++; dibujarTodo(); avisar(`✓ Nuevo preset "${copia.nombre}".`);
+  });
+  $("borrar-preset").addEventListener("click", () => {
+    if (estado.presets.length < 2) return avisar("Tiene que quedar al menos un preset.", true);
+    if (!confirm(`¿Borrar "${presetActual().nombre}"?`)) return;
+    estado.presets.splice(estado.indice, 1); estado.indice = Math.min(estado.indice, estado.presets.length - 1); dibujarTodo(); avisar("Preset borrado.");
+  });
+
   const cmp = $("comparar");
   const fin = () => { if (estado.comparando) { estado.comparando = false; cmp.classList.remove("apretado"); dibujarTodo(); } };
   cmp.addEventListener("pointerdown", () => { estado.comparando = true; cmp.classList.add("apretado"); dibujarTodo(); });
@@ -232,7 +333,7 @@ async function iniciar() {
 
   const TECLAS_PERILLA = ["q", "w", "e", "r", "a", "s", "d", "f"], TECLAS_FUNCION = ["z", "x", "c", "v"];
   document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT") return;
+    if (["SELECT", "INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
     const k = e.key.toLowerCase(), ctx = contexto();
     if (k >= "1" && k <= "7") elegirBloque(BLOQUES[+k - 1]);
     else if (TECLAS_PERILLA.includes(k)) { const p = ctx.perillas[TECLAS_PERILLA.indexOf(k)]; if (p) girar(p, e.shiftKey ? -1 : 1); }

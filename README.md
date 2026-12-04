@@ -1,8 +1,9 @@
-# Bajo Control
+# Bass Nitro Kit
 
-**USB MIDI control of the POD Express Bass from the browser**
+**A nitro kit for the POD Express Bass engine: USB MIDI control + AI, from the browser.**
 
-*"Bajo" means "bass" in Spanish, and "bajo control" means "under control".*
+Like a turbo bolted onto a car engine, it doesn't touch the pedal's insides: it plugs into it over USB and gives it
+more controls, unlimited presets and song tones made with AI.
 
 🇦🇷 [Versión en castellano](README.es.md)
 
@@ -24,13 +25,22 @@ For someone who's learning it's **perfect**. Instead of spending money on one pe
 may never end up using, you get everything in a single unit to try, compare and discover the sound you like. It's a
 great piece of gear.
 
-Bajo Control started as a project **to learn how to build your own controller**. The POD provides the sound and works
+Bass Nitro Kit started as a project **to learn how to build your own controller**. The POD provides the sound and works
 as a **perfect black-box engine**: the amps and effects are already inside, with Line 6 quality, and all you need to
 know is which messages to send it. That lets you focus on the fun part, designing your controller: knobs, buttons, a
 screen, graphics, and learning along the way how MIDI, electronics and sound work.
 
 > Personal project, not affiliated with Line 6 or any manufacturer. Everyone uses it with their own pedal at their own
 > risk. See [Trademarks, ownership and liability](#trademarks-ownership-and-liability).
+
+## What the kit adds
+
+| | Pedal alone | With Bass Nitro Kit |
+|---|---|---|
+| Controls | a few knobs, ALT combinations | one knob per parameter, a button per block and per model |
+| Presets | 21 slots | **unlimited**: they live in the controller and are sent to the pedal over MIDI when you pick one *(in development)* |
+| Learning | — | each amp and pedal drawn like the gear it emulates, with explanations and graphs |
+| Song tones | build them by hand | ask an AI with [the prompt](docs/ai-prompt.md), paste the result, done *(in development)* |
 
 ## Quick test (2 minutes)
 
@@ -63,16 +73,32 @@ POD Express Bass can complete it using the same method ([how to map](docs/how-to
 | Mod / Delay | ⏳ not mapped |
 | Full presets | ⏳ not mapped |
 
+## Unlimited presets and song tones with AI (in development)
+
+> 🚧 These two features are **in development**: they work in the web controller, but sending a full preset to the
+> pedal hasn't been tested on the hardware yet.
+
+- **Unlimited presets.** The pedal has 21 slots. Bass Nitro Kit stores as many presets as you want (today in the
+  browser; on a hardware controller, on an SD card or flash memory) and, when you pick one with the POD connected,
+  sends the whole preset over MIDI: the model and every knob of each block. The **Presets** panel can create, delete,
+  import and export them as JSON files.
+- **Song tones with AI.** We picked songs, had an AI propose each bass tone (GP Tone Builder, Valeton's AI app) and
+  translated it to the POD's models. Now the same can be done with ChatGPT or any AI chat:
+  [`docs/ai-prompt.md`](docs/ai-prompt.md) has a ready-to-paste prompt with the catalog of models and knobs, so the
+  AI answers in the controller's format. You paste the result in **Importar** and it goes to the pedal.
+  Examples: *Livin' On A Prayer* (tested), *(I Just) Died In Your Arms* and *Knockin' On Heaven's Door*, in
+  [`docs/presets/song-examples.json`](docs/presets/song-examples.json).
+
 ## How it connects
 
-The POD is still the brain: the bass goes into it and the sound comes out of it. **Bajo Control** only sends it
+The POD is still the brain: the bass goes into it and the sound comes out of it. **Bass Nitro Kit** only sends it
 commands over USB, from a computer (A) or from a custom floor or desktop controller (B).
 
 ![Connection diagram: bass, POD Express Bass, amplifier, computer or floor controller](docs/img/connections.svg)
 
 ## Screenshots
 
-**Bajo Control** simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
+**Bass Nitro Kit** simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
 screen, and the knobs only light up when the model uses them. (The interface is in Spanish.)
 
 ![The controller with the GRIT amp](docs/img/controlador.png)
@@ -85,7 +111,7 @@ screen, and the knobs only light up when the model uses them. (The interface is 
 ## The idea: a floor or desktop controller
 
 The POD Express Bass packs a lot inside (seven amps, compressors, synths, effects), but on the unit itself you only
-get a few knobs and footswitches. The idea behind **Bajo Control** is to **tap into that power with more controls at
+get a few knobs and footswitches. The idea behind **Bass Nitro Kit** is to **tap into that power with more controls at
 hand**: a **floor or desktop** controller with one knob per parameter, buttons per block and per model, and a screen.
 
 And to **learn while you play**: each amp and pedal looks like the gear it emulates, with a short explanation of what
@@ -116,6 +142,8 @@ According to the manual, the pedal's USB port **is data only**: the POD does not
 - **[`herramientas/`](herramientas)**: command-line tools for macOS: send and listen to SysEx (`midi.swift`), send a
   parameter (`pod.py`) and decode MIDI Monitor captures (`leer_captura.py`).
 - **[`docs/how-to-capture.md`](docs/how-to-capture.md)**: step by step to map what's missing.
+- **[`docs/ai-prompt.md`](docs/ai-prompt.md)** and **[`docs/presets/`](docs/presets)**: the AI prompt and the song
+  examples *(in development)*.
 
 ## Shortcuts and details
 
@@ -132,7 +160,8 @@ bytes. Turning a knob takes two messages: an announcement (command 10) and the d
 ## Trademarks, ownership and liability
 
 **The POD Express Bass is not mine: it's a Line 6 product.** Line 6, POD, POD Express, POD Express Bass and POD
-Express Edit are trademarks of Line 6, Inc. (Yamaha Guitar Group) and/or its related companies. All other product
+Express Edit are trademarks of Line 6, Inc. (Yamaha Guitar Group) and/or its related companies. GP Tone Builder and Valeton are
+trademarks of their respective owners. All other product
 names and brands mentioned (including those of the amplifiers and effects the models are based on) **belong to their
 respective owners, not to me**.
 

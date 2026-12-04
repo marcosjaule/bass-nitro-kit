@@ -1,6 +1,9 @@
-# Bajo Control
+# Bass Nitro Kit
 
-**Control MIDI por USB de la POD Express Bass desde el navegador**
+**Un kit de nitro para el motor de la POD Express Bass: control MIDI por USB + IA, desde el navegador.**
+
+Como un turbo que se le acopla al motor de un auto, no toca nada adentro de la pedalera: se le conecta por USB y le
+suma más controles, presets ilimitados y sonidos de temas hechos con IA.
 
 🇬🇧 [English version](README.md)
 
@@ -20,13 +23,22 @@ en una pedalera chica, que además funciona como placa de sonido por USB.
 Para alguien que está aprendiendo es **perfecta**. En lugar de gastar en un pedal acá y otro allá, que después no sabés
 si vas a usar, tenés todo en un solo equipo para probar, comparar y descubrir qué sonido te gusta. Es un equipazo.
 
-Bajo Control nació como un proyecto **para aprender a hacer tu propio controlador**. La POD pone el sonido y funciona
+Bass Nitro Kit nació como un proyecto **para aprender a hacer tu propio controlador**. La POD pone el sonido y funciona
 como un **motor de caja negra perfecto**: adentro ya están los amps y los efectos, con la calidad de Line 6, y uno sólo
 tiene que saber qué mensajes mandarle. Así te podés concentrar en lo divertido, que es diseñar tu controlador:
 perillas, botones, pantalla, gráficos, y aprender en el camino cómo funciona el MIDI, la electrónica y el sonido.
 
 > Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Cada uno lo usa con su pedalera bajo su propia
 > responsabilidad. Ver [Marcas, propiedad y responsabilidad](#marcas-propiedad-y-responsabilidad).
+
+## Qué le suma el kit
+
+| | Pedalera sola | Con Bass Nitro Kit |
+|---|---|---|
+| Controles | pocas perillas, combinaciones con ALT | una perilla por parámetro, un botón por bloque y por modelo |
+| Presets | 21 lugares | **ilimitados**: viven en el controlador y se le mandan a la pedalera por MIDI al elegirlos *(en desarrollo)* |
+| Aprender | — | cada amp y pedal dibujado como el equipo que imita, con explicaciones y gráficos |
+| Sonidos de temas | armarlos a mano | pedírselos a una IA con [el prompt](docs/es/prompt-ia.md), pegar el resultado y listo *(en desarrollo)* |
 
 ## Prueba rápida (2 minutos)
 
@@ -59,16 +71,32 @@ POD Express Bass lo pueda completar siguiendo el mismo método ([cómo mapear](d
 | Mod / Delay | ⏳ sin mapear |
 | Presets completos | ⏳ sin mapear |
 
+## Presets ilimitados y sonidos de temas con IA (en desarrollo)
+
+> 🚧 Estas dos funciones están **en desarrollo**: andan en el controlador web, pero mandar un preset completo a la
+> pedalera todavía no se probó con el equipo.
+
+- **Presets ilimitados.** La pedalera tiene 21 lugares. Bass Nitro Kit guarda todos los presets que quieras (hoy en el
+  navegador; en un controlador físico, en una tarjeta SD o memoria flash) y, al elegir uno con la POD conectada, le
+  manda el preset entero por MIDI: el modelo y cada perilla de cada bloque. El panel **Presets** permite crearlos,
+  borrarlos, importarlos y exportarlos como archivos JSON.
+- **Sonidos de temas con IA.** Elegimos temas, una IA propuso el sonido de bajo de cada uno (GP Tone Builder, la app
+  con IA de Valeton) y lo tradujimos a los modelos de la POD. Ahora se puede hacer lo mismo con ChatGPT o cualquier
+  chat de IA: [`docs/es/prompt-ia.md`](docs/es/prompt-ia.md) tiene un prompt listo para pegar, con el catálogo de
+  modelos y perillas, para que la IA conteste en el formato del controlador. Pegás el resultado en **Importar** y va a
+  la pedalera. Ejemplos: *Livin' On A Prayer* (probado), *(I Just) Died In Your Arms* y *Knockin' On Heaven's Door*,
+  en [`docs/presets/song-examples.json`](docs/presets/song-examples.json).
+
 ## Cómo se conecta
 
-La POD sigue siendo el cerebro: el bajo entra en ella y el sonido sale de ella. **Bajo Control** sólo le manda
+La POD sigue siendo el cerebro: el bajo entra en ella y el sonido sale de ella. **Bass Nitro Kit** sólo le manda
 órdenes por USB, desde la computadora (A) o desde un controlador de piso o de escritorio propio (B).
 
 ![Diagrama de conexiones: bajo, POD Express Bass, amplificador, computadora o controlador de piso](docs/img/conexiones.svg)
 
 ## Capturas
 
-**Bajo Control** simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
+**Bass Nitro Kit** simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
 propia pantalla, y las perillas sólo se prenden si el modelo las usa.
 
 ![El controlador con el amp GRIT](docs/img/controlador.png)
@@ -81,7 +109,7 @@ propia pantalla, y las perillas sólo se prenden si el modelo las usa.
 ## La idea: un controlador de piso o de escritorio
 
 La POD Express Bass tiene mucho adentro (siete amps, compresores, synths, efectos), pero en la pedalera se maneja
-con pocas perillas y pisadas. La idea de **Bajo Control** es **aprovechar ese poder con más controles a mano**: un
+con pocas perillas y pisadas. La idea de **Bass Nitro Kit** es **aprovechar ese poder con más controles a mano**: un
 controlador **de piso o de escritorio**, con una perilla por parámetro, botones por bloque y por modelo, y una
 pantalla.
 
@@ -113,6 +141,8 @@ Según el manual, el USB de la pedalera **es sólo de datos**: la POD no toma co
 - **[`herramientas/`](herramientas)**: utilidades de línea de comandos para macOS: mandar y escuchar SysEx
   (`midi.swift`), mandar un parámetro (`pod.py`) y decodificar capturas de MIDI Monitor (`leer_captura.py`).
 - **[`docs/es/como-capturar.md`](docs/es/como-capturar.md)**: el paso a paso para mapear lo que falta.
+- **[`docs/es/prompt-ia.md`](docs/es/prompt-ia.md)** y **[`docs/presets/`](docs/presets)**: el prompt para la IA y los
+  temas de ejemplo *(en desarrollo)*.
 
 ## Atajos y detalles
 
@@ -129,7 +159,8 @@ El detalle está en [`docs/es/protocolo.md`](docs/es/protocolo.md).
 ## Marcas, propiedad y responsabilidad
 
 **La POD Express Bass no es mía: es un producto de Line 6.** Line 6, POD, POD Express, POD Express Bass y POD Express
-Edit son marcas registradas de Line 6, Inc. (Yamaha Guitar Group) y/o sus empresas relacionadas. Todos los demás
+Edit son marcas registradas de Line 6, Inc. (Yamaha Guitar Group) y/o sus empresas relacionadas. GP Tone Builder y Valeton son marcas de sus
+respectivos dueños. Todos los demás
 nombres de productos y marcas que se mencionan (incluidos los de los amplificadores y efectos en los que se basan los
 modelos) **pertenecen a sus respectivos dueños, no a mí**.
 

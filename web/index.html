@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bajo Control · simulador</title>
+  <title>Bass Nitro Kit · simulador</title>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
   <div class="escenario" id="escenario">
     <!-- ====== El controlador (modelo de escritorio) ====== -->
     <div class="equipo" id="equipo">
-      <div class="marca">BAJO CONTROL<span>ESCRITORIO · SIMULADOR</span></div>
+      <div class="marca">BASS NITRO KIT<span>ESCRITORIO · SIMULADOR</span></div>
 
       <!-- Bloques: botones hexagonales en panal -->
       <div class="columna-bloques">
@@ -88,6 +88,20 @@
         <li><b>← →</b> preset anterior / siguiente</li>
         <li><b>Espacio</b> prender / apagar el bloque</li>
       </ul>
+
+      <h3>Presets <span class="en-desarrollo">EN DESARROLLO</span></h3>
+      <p class="sub" id="cuenta-presets"></p>
+      <div class="botonera">
+        <button id="nuevo-preset" title="Copia el preset actual como uno nuevo">Nuevo</button>
+        <button id="borrar-preset" title="Borra el preset actual">Borrar</button>
+        <button id="exportar" title="Baja todos los presets en un archivo JSON">Exportar</button>
+      </div>
+      <textarea id="importar-texto" rows="5" placeholder="Pegá acá un preset en JSON (por ejemplo, el que te devuelve ChatGPT con el prompt de docs/ai-prompt.md) o un archivo exportado."></textarea>
+      <div class="botonera">
+        <button id="importar" class="principal">Importar</button>
+        <label class="boton-archivo">Abrir archivo<input type="file" id="importar-archivo" accept=".json,application/json" hidden></label>
+      </div>
+      <p class="sub" id="importar-aviso"></p>
 
       <h3>Preset actual</h3>
       <pre id="json-preset"></pre>

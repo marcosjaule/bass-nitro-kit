@@ -1,0 +1,119 @@
+{
+  "app": "Bass Nitro Kit",
+  "formato": 1,
+  "nota": "Song tone examples: an AI tone generator (GP Tone Builder) proposed each tone, and it was translated to POD Express Bass models. Starting points, not exact copies of the recordings. / Ejemplos: una IA propuso el tono de cada tema y se tradujo a modelos de la POD Express Bass. Son puntos de partida, no copias exactas de las grabaciones.",
+  "presets": [
+    {
+      "nombre": "Livin' On A Prayer",
+      "tempo": 122,
+      "estado": "tested on the pedal / probado en la pedalera",
+      "bloques": {
+        "GATE": {
+          "on": true,
+          "modelo": "gate",
+          "valores": {
+            "Threshold": -55
+          }
+        },
+        "COMP": {
+          "on": true,
+          "modelo": "comp-optical",
+          "valores": {
+            "Compression": 0.4
+          }
+        },
+        "AMP": {
+          "on": true,
+          "modelo": "amp-grit",
+          "valores": {
+            "Drive": 0.42,
+            "Bass": 0.68,
+            "Mid": 0.55,
+            "Treble": 0.44,
+            "ChVol": 0.75,
+            "Master": 0.9
+          }
+        },
+        "CAB": {
+          "on": true,
+          "modelo": "cab-4x10",
+          "valores": {}
+        }
+      }
+    },
+    {
+      "nombre": "(I Just) Died In Your Arms",
+      "tempo": 125,
+      "estado": "not tested yet / falta probar",
+      "bloques": {
+        "GATE": {
+          "on": true,
+          "modelo": "gate",
+          "valores": {
+            "Threshold": -58
+          }
+        },
+        "COMP": {
+          "on": true,
+          "modelo": "comp-optical",
+          "valores": {
+            "Compression": 0.55
+          }
+        },
+        "AMP": {
+          "on": true,
+          "modelo": "amp-grit",
+          "valores": {
+            "Drive": 0.34,
+            "Bass": 0.75,
+            "Mid": 0.52,
+            "Treble": 0.35,
+            "ChVol": 0.75,
+            "Master": 0.9
+          }
+        },
+        "CAB": {
+          "on": true,
+          "modelo": "cab-4x10",
+          "valores": {}
+        }
+      }
+    },
+    {
+      "nombre": "Knockin' On Heaven's Door",
+      "tempo": 69,
+      "estado": "not tested yet / falta probar",
+      "bloques": {
+        "GATE": {
+          "on": true,
+          "modelo": "gate",
+          "valores": {
+            "Threshold": -50
+          }
+        },
+        "COMP": {
+          "on": false,
+          "modelo": "comp-optical",
+          "valores": {}
+        },
+        "AMP": {
+          "on": true,
+          "modelo": "amp-grit",
+          "valores": {
+            "Drive": 0.67,
+            "Bass": 0.6,
+            "Mid": 0.59,
+            "Treble": 0.56,
+            "ChVol": 0.7,
+            "Master": 0.9
+          }
+        },
+        "CAB": {
+          "on": true,
+          "modelo": "cab-4x10",
+          "valores": {}
+        }
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Genera el diagrama de conexiones (conexiones.svg / connections.svg), estilo dibujo de líneas.
 
-La pedalera procesa el sonido y Bajo Control la maneja por USB MIDI desde
+La pedalera procesa el sonido y Bass Nitro Kit la maneja por USB MIDI desde
 A) una computadora con el controlador web, o B) un controlador de piso o de escritorio propio.
 Los conectores del panel siguen el manual público de la POD Express (paneles trasero e izquierdo);
 el dibujo es propio.
@@ -15,13 +15,13 @@ ORO = "#B8901E"
 
 TXT = {
     "es": dict(
-        titulo="Bajo Control · conexiones",
-        sub="La pedalera procesa el sonido. Bajo Control sólo le manda órdenes por USB MIDI.",
+        titulo="Bass Nitro Kit · conexiones",
+        sub="La pedalera procesa el sonido. Bass Nitro Kit sólo le manda órdenes por USB MIDI.",
         pod="POD Express Bass · panel trasero",
         bajo="Bajo", amp="Amplificador de bajo, parlante activo o consola",
         amp_sub="OUT L/MONO (o L + R en estéreo)",
         phones="Auriculares", phones_sub="PHONES, costado izquierdo",
-        compu="A · Computadora", compu_sub="Bajo Control en Chrome (Web MIDI)",
+        compu="A · Computadora", compu_sub="Bass Nitro Kit en Chrome (Web MIDI)",
         ctrl="B · Controlador de piso o escritorio", ctrl_sub="ESP32-S3 (USB host) o Raspberry Pi",
         o="o",
         fuente="Fuente 9 V", fuente_sub="o 3 pilas AA",
@@ -32,13 +32,13 @@ TXT = {
         nota3="Con la opción A el USB también es placa de sonido: la música de la compu sale por la pedalera.",
     ),
     "en": dict(
-        titulo="Bajo Control · connections",
-        sub="The pedal processes the sound. Bajo Control only sends it commands over USB MIDI.",
+        titulo="Bass Nitro Kit · connections",
+        sub="The pedal processes the sound. Bass Nitro Kit only sends it commands over USB MIDI.",
         pod="POD Express Bass · rear panel",
         bajo="Bass", amp="Bass amp, powered speaker or mixer",
         amp_sub="OUT L/MONO (or L + R for stereo)",
         phones="Headphones", phones_sub="PHONES, left side",
-        compu="A · Computer", compu_sub="Bajo Control in Chrome (Web MIDI)",
+        compu="A · Computer", compu_sub="Bass Nitro Kit in Chrome (Web MIDI)",
         ctrl="B · Floor or desktop controller", ctrl_sub="ESP32-S3 (USB host) or Raspberry Pi",
         o="or",
         fuente="9 V supply", fuente_sub="or 3 AA batteries",
@@ -144,7 +144,7 @@ def computadora():
     s = [f'<rect x="{x}" y="{y}" width="230" height="145" rx="8" fill="#fff" stroke="{TINTA}" stroke-width="2.5"/>',
          f'<rect x="{x+10}" y="{y+10}" width="210" height="125" rx="3" fill="#1f2125"/>',
          f'<path d="M{x-25} {y+150} L{x+255} {y+150} L{x+240} {y+168} L{x-10} {y+168} Z" fill="#fff" stroke="{TINTA}" stroke-width="2.5" stroke-linejoin="round"/>',
-         T(x + 22, y + 30, "BAJO CONTROL", 9, 800, "#E0A82E", "start")]
+         T(x + 22, y + 30, "BASS NITRO KIT", 9, 800, "#E0A82E", "start")]
     for k, c in enumerate(["#f2d21c", "#f2d21c", "#ff3b3b", "#ff4fa3"]):
         s.append(f'<polygon points="{hexa(x+30+(k%2)*20+(k//2)*10, y+52+(k//2)*17, 9)}" fill="{c}"/>')
     s.append(f'<rect x="{x+85}" y="{y+40}" width="122" height="52" rx="3" fill="#0b0c0e" stroke="#444"/>')
@@ -158,7 +158,7 @@ def controlador():
     x, y, w, h = 880, 400, 290, 150
     s = [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="{TINTA}" stroke-width="2.5"/>',
          f'<rect x="{x+16}" y="{y+16}" width="120" height="58" rx="4" fill="#1f2125"/>',
-         T(x + 26, y + 34, "BAJO CONTROL", 8, 800, "#E0A82E", "start"),
+         T(x + 26, y + 34, "BASS NITRO KIT", 8, 800, "#E0A82E", "start"),
          f'<path d="M{x+24} {y+62} C {x+50} {y+62} {x+60} {y+44} {x+80} {y+50} S {x+115} {y+56} {x+128} {y+52}" fill="none" stroke="#ff3b3b" stroke-width="2"/>']
     for k in range(4):
         cx, cy = x + 175 + (k % 2) * 50, y + 30 + (k // 2) * 36
