@@ -1,4 +1,6 @@
-# POD Express Bass · control MIDI por USB desde el navegador
+# Bajo Control
+
+**Control MIDI por USB de la POD Express Bass desde el navegador**
 
 🇬🇧 [English version](README.en.md)
 
@@ -27,9 +29,16 @@ POD Express Bass lo pueda completar siguiendo el mismo método ([cómo mapear](d
 | Mod / Delay | ⏳ sin mapear |
 | Presets completos | ⏳ sin mapear |
 
+## Cómo se conecta
+
+La POD sigue siendo el cerebro: el bajo entra en ella y el sonido sale de ella. **Bajo Control** sólo le manda
+órdenes por USB, desde la computadora (A) o desde un controlador de piso propio (B).
+
+![Diagrama de conexiones: bajo, POD Express Bass, amplificador, computadora o controlador de piso](docs/img/conexiones.svg)
+
 ## Capturas
 
-El controlador web simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
+**Bajo Control** simula un controlador de piso con pantalla, perillas y botones. Cada amp y cada pedal tiene su
 propia pantalla, y las perillas sólo se prenden si el modelo las usa.
 
 ![El controlador con el amp GRIT](docs/img/controlador.png)

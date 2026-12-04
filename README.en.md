@@ -1,4 +1,8 @@
-# POD Express Bass · USB MIDI control from the browser
+# Bajo Control
+
+**USB MIDI control of the POD Express Bass from the browser**
+
+*"Bajo" means "bass" in Spanish, and "bajo control" means "under control".*
 
 🇦🇷 [Versión en castellano](README.md)
 
@@ -28,9 +32,16 @@ POD Express Bass can complete it using the same method ([how to map](docs/en/how
 | Mod / Delay | ⏳ not mapped |
 | Full presets | ⏳ not mapped |
 
+## How it connects
+
+The POD is still the brain: the bass goes into it and the sound comes out of it. **Bajo Control** only sends it
+commands over USB, from a computer (A) or from a custom floor controller (B).
+
+![Connection diagram: bass, POD Express Bass, amplifier, computer or floor controller](docs/img/connections.svg)
+
 ## Screenshots
 
-The web controller simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
+**Bajo Control** simulates a floor controller with a screen, knobs and buttons. Each amp and each pedal has its own
 screen, and the knobs only light up when the model uses them. (The interface is in Spanish.)
 
 ![The controller with the GRIT amp](docs/img/controlador.png)
