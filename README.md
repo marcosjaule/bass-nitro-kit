@@ -13,6 +13,21 @@ pedalera acepta esos mismos mensajes mandados desde un programa propio. No se mo
 
 > Proyecto personal, sin relación con Line 6 ni con ningún fabricante. Ver [Marcas y propiedad](#marcas-y-propiedad).
 
+## Prueba rápida (2 minutos)
+
+Sólo hace falta **Chrome** (o Edge) y **Python 3** (en macOS ya viene).
+
+1. Bajá el proyecto: botón verde **Code → Download ZIP** y descomprimilo, o `git clone` de este repositorio.
+2. Abrí el controlador:
+   - **macOS:** doble clic en `web/abrir.command`.
+   - **Windows / Linux:** en una terminal, dentro de la carpeta, `python3 web/servidor.py` (en Windows `py web\servidor.py`)
+     y abrí **http://localhost:8790** en Chrome.
+3. **Sin pedalera:** funciona como simulador. Tocá los bloques (hexágonos), elegí modelos abajo y mové las perillas
+   con la rueda del mouse o arrastrando.
+4. **Con la POD Express Bass:** enchufala por USB, **cerrá POD Express Edit**, tocá **CONECTAR POD** y aceptá el
+   permiso de MIDI. Elegí el bloque **AMP**, modelo **GRIT**, y mové **DRIVE**: tiene que cambiar el sonido en la
+   pedalera.
+
 ## Estado
 
 El proyecto quedó **a medias**: vendí la pedalera, así que no puedo seguir mapeando. Lo publico para que otro con una

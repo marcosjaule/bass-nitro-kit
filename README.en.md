@@ -16,6 +16,21 @@ modified.
 
 > Personal project, not affiliated with Line 6 or any manufacturer. See [Trademarks and ownership](#trademarks-and-ownership).
 
+## Quick test (2 minutes)
+
+All you need is **Chrome** (or Edge) and **Python 3** (already included in macOS).
+
+1. Get the project: green **Code → Download ZIP** button and unzip it, or `git clone` this repository.
+2. Open the controller:
+   - **macOS:** double-click `web/abrir.command`.
+   - **Windows / Linux:** in a terminal, inside the folder, run `python3 web/servidor.py` (on Windows `py web\servidor.py`)
+     and open **http://localhost:8790** in Chrome.
+3. **Without the pedal:** it works as a simulator. Click the blocks (hexagons), pick models at the bottom and turn the
+   knobs with the mouse wheel or by dragging.
+4. **With a POD Express Bass:** plug it in over USB, **close POD Express Edit**, press **CONECTAR POD** (connect POD)
+   and allow MIDI access. Pick the **AMP** block, **GRIT** model, and turn **DRIVE**: the sound on the pedal should
+   change.
+
 ## Status
 
 The project is **unfinished**: I sold the pedal, so I can't keep mapping it. I'm publishing it so someone else with a
